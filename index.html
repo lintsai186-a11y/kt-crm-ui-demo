@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>鉅成 CRM 介面示意稿</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="鉅成 CRM">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Nunito+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;
+--ac:#605545;--ac-d:#4B4235;--sand:#C2B499;
+--t06:#F4F2F0;--t12:#ECEAE7;--t20:#DFDCD8;--t60:#8F8778;
+--bg:#F7F5F3;--card:#fff;--ink:#1D1B19;--sub:#6C645B;--hair:rgba(70,60,48,.13);
+--bad:#B23A2B;--bad-t:#FAECE9;--warn:#80570A;--warn-t:#FAF2DF;--ok:#3A6D49;--ok-t:#E9F2EA;
+--r:16px;--pad:16px;--glass:rgba(250,248,246,.78);
+--head:"Avenir Next",Avenir,"Nunito Sans","Noto Sans TC","PingFang TC",sans-serif;
+--body:"Helvetica Neue",Helvetica,Arial,"Noto Sans TC","PingFang TC",sans-serif;
+--ease:cubic-bezier(.32,.72,0,1);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#EFEDEA;color:var(--ink);font:400 16px/1.5 var(--body);overflow-x:clip}
+::selection{background:var(--sand)}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,b{font-family:var(--head);font-weight:500}h1,h2,h3{text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+:focus-visible{outline:2px solid var(--t60);outline-offset:2px}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.solid .f{fill:currentColor}.solid .k{stroke:var(--ko,#fff)}
+.num{font-family:var(--head);font-variant-numeric:tabular-nums}
+.sub{color:var(--sub)}
+
+/* 版面：桌機顯示手機比例 393:852，手機直接滿版 */
+.stage{display:grid;grid-template-columns:auto 380px;gap:64px;justify-content:center;padding:32px 24px;align-items:start}
+.phone{position:sticky;top:32px;width:393px;height:852px;background:var(--bg);border-radius:54px;overflow:hidden;box-shadow:0 0 0 3px #2A2724,0 0 0 4px #A9A39B,0 30px 60px -28px rgba(50,40,28,.35);isolation:isolate;--st:54px;--sb:20px}
+.phone::after{content:"";position:absolute;z-index:30;left:50%;bottom:8px;width:136px;height:5px;margin-left:-68px;border-radius:9px;background:#1D1B19;pointer-events:none}
+.sys{position:absolute;z-index:30;inset:0 0 auto;height:54px;display:flex;justify-content:space-between;align-items:center;padding:8px 32px 0 46px;font:500 16px/1 var(--head);pointer-events:none}
+.sys i{position:absolute;left:50%;top:12px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#0d0c0b}
+.sys svg{width:66px;height:14px}
+.app{position:absolute;inset:0}
+.scr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--pad) calc(var(--sb) + 92px)}
+.scr::before{content:"";display:block;height:calc(var(--st) + 14px)}
+.scr.dk{padding-bottom:calc(var(--sb) + 150px)}
+.scr::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+.scr.in{animation:in .32s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
+.cap{position:absolute;z-index:3;inset:0 0 auto;height:var(--st);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+@media(max-width:900px){.stage{display:block;padding:0}.stage>aside,.sys{display:none}.phone{position:fixed;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none;zoom:1!important;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}.phone::after{display:none}}
+
+/* 按鈕：膠囊；次要為細框，按下填滿 */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 20px;border-radius:99px;font:500 16px/1.2 var(--head);white-space:nowrap;transition:transform .2s var(--ease),background-color .2s,color .2s,box-shadow .2s,opacity .2s;user-select:none}
+.btn svg.i{width:20px;height:20px}
+.btn.w{width:100%;min-height:50px;font-size:17px}
+.btn.sm{min-height:34px;padding:0 14px;font-size:15px}
+.btn.sm::after{content:"";position:absolute;inset:-5px}
+.p{background:var(--ac);color:#fff}
+.o{color:var(--ac);box-shadow:inset 0 0 0 1px var(--t60)}
+.l{background:var(--t12);color:var(--ac)}
+.t{color:var(--ac)}.t.btn{padding:0 10px}
+.d{background:var(--bad-t);color:var(--bad)}
+@media(hover:hover){.p:hover{background:#6D6252}.o:hover{background:var(--ac);color:#fff;box-shadow:none}.l:hover{background:var(--t20)}.t:hover{background:var(--t06)}.d:hover{background:#F6DFDA}button.row:hover{background:#FCFBFA}.ib:hover{background:var(--t20)}}
+.btn:active,.btn.is-press{transform:scale(.97)}
+.p:active,.p.is-press{background:var(--ac-d)}.o:active,.o.is-press{background:var(--ac);color:#fff;box-shadow:none}.l:active,.l.is-press{background:var(--t20)}.t:active,.t.is-press{opacity:.45}.d:active,.d.is-press{background:#F1D2CB}
+.btn:disabled,.btn.is-off{background:var(--t12);color:#A39C93;box-shadow:none;cursor:default;transform:none}
+.t.btn:disabled,.t.is-off,.o.is-off,.o:disabled{background:none}.o.is-off,.o:disabled{box-shadow:inset 0 0 0 1px var(--t20)}
+.btn.is-focus{outline:2px solid var(--t60);outline-offset:2px}
+.o:focus-visible,.o.is-focus{box-shadow:none;outline-offset:-2px}.l:focus-visible,.l.is-focus,.t.btn:focus-visible,.t.is-focus,.d:focus-visible,.d.is-focus{outline-offset:-2px}
+.btn[aria-busy=true]{cursor:progress;transform:none}
+.spin{width:17px;height:17px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.btn.done{background:var(--ok-t);color:var(--ok);box-shadow:none}.btn.fail{background:var(--bad-t);color:var(--bad)}
+.ib{position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--t12);color:var(--ac);transition:transform .2s var(--ease),background-color .2s}
+.ib svg.i{width:20px;height:20px}.ib::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.ib:active{transform:scale(.92);background:var(--t20)}
+
+/* 標題列 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:14px}
+.top h1{font-size:32px;line-height:1.25;letter-spacing:.01em}.top p{font-size:14px;color:var(--sub)}
+.nav{position:sticky;top:var(--st);z-index:2;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;margin:-6px calc(var(--pad)*-1) 10px;padding:0 10px 0 6px}
+.nav b{font-size:16px}.nav .rt{justify-self:end}
+.bk{display:inline-flex;align-items:center;min-height:44px;padding-right:10px;color:var(--ac);font:400 17px/1 var(--head);justify-self:start;transition:opacity .2s}.bk:active{opacity:.4}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:26px 4px 8px;min-height:36px}
+.sec h2{font-size:19px}.sec .t{margin-right:-10px}
+.first{margin-top:0}
+
+/* 群組清單 */
+.list{background:var(--card);border-radius:var(--r);overflow:hidden}
+.list+.list{margin-top:16px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:11px var(--pad);position:relative;transition:background-color .2s}
+.row+.row::before,li+li>.row::before{content:"";position:absolute;top:0;right:0;left:var(--in,16px);height:1px;background:var(--hair);transform:scaleY(.6)}
+button.row:active{background:var(--t06)}
+.row .b{flex:1}.row b{display:block;font-size:16px;line-height:1.4}.row .m{display:block;font-size:14px;color:var(--sub);line-height:1.45}
+.row>.ch{width:16px;height:16px;color:#A79F95;margin-right:-4px}
+.row>.gi{color:var(--ac)}.row.red{color:var(--bad)}.row.red>.gi{color:var(--bad)}
+.row .v{flex:none;color:var(--sub);font-size:15px}
+.av{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--t12);color:var(--ac);font:500 16px/1 var(--head)}
+.av svg.i{width:22px;height:22px}button.av{position:relative}button.av::after{content:"";position:absolute;inset:-3px}
+.lv{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;font:500 12px/1 var(--head);color:var(--ac);background:var(--t12);vertical-align:2px}.lv.S{background:var(--ac);color:#fff}
+.chk{flex:none;width:44px;height:44px;margin:-8px -6px -8px -10px;display:grid;place-items:center}
+.chk i{display:grid;place-items:center;width:23px;height:23px;border:1.5px solid #AFA79D;border-radius:50%;color:transparent;transition:background-color .2s,border-color .2s,transform .25s var(--ease)}
+.chk svg.i{width:15px;height:15px;stroke-width:2.4}.chk:active i{transform:scale(.85)}
+[aria-checked=true]>i,.chk.y i{background:var(--ac);border-color:var(--ac);color:#fff}
+.fin b{color:var(--sub);text-decoration:line-through;text-decoration-thickness:1px}
+.tag{flex:none;font:500 13px/1 var(--head);padding:5px 9px;border-radius:99px;background:var(--t12);color:var(--ac)}
+.tag.warn{background:var(--warn-t);color:var(--warn)}.tag.bad{background:var(--bad-t);color:var(--bad)}.tag.ok{background:var(--ok-t);color:var(--ok)}
+.note{padding:14px var(--pad);background:var(--card);border-radius:var(--r)}
+.none{padding:30px 20px;text-align:center;color:var(--sub);background:var(--card);border-radius:var(--r)}.none .btn{margin-top:14px}
+.foot{font-size:13px;color:var(--sub);margin:8px 16px 0;line-height:1.5}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:13px var(--pad);position:relative}.kv div+div::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--hair);transform:scaleY(.6)}
+.kv dt{flex:none}.kv dd{text-align:right;color:var(--sub);overflow-wrap:anywhere}
+
+/* 今日 */
+.week{display:grid;grid-template-columns:repeat(7,1fr);padding:8px 6px 6px;border-bottom:1px solid var(--hair)}
+.week button{display:grid;justify-items:center;gap:3px;padding:4px 0 6px;font-size:12px;color:var(--sub);position:relative}
+.week b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:18px;color:var(--ink);transition:background-color .2s,color .2s}
+.week button[aria-pressed=true] b{background:var(--ac);color:#fff}.week .now b{color:var(--ac)}.week button:active b{background:var(--t20);color:var(--ink)}
+.week i{width:4px;height:4px;border-radius:50%;background:transparent}.week .has i{background:var(--t60)}
+.ev .tm{flex:none;width:44px;font-size:14px;line-height:1.5}.ev .tm span{display:block;color:var(--sub)}
+.ev .ln{flex:none;width:3px;align-self:stretch;border-radius:3px;background:var(--sand)}.ev .ln.y{background:var(--ac)}.ev .ln.bad{background:var(--bad)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo div{background:var(--card);border-radius:var(--r);padding:14px var(--pad);font-size:14px;color:var(--sub)}.duo b{display:block;font-size:22px;line-height:1.35;color:var(--ink)}
+.pg{display:block;height:4px;border-radius:4px;background:var(--t12);margin-top:8px;overflow:hidden}.pg i{display:block;height:100%;border-radius:4px;background:var(--ac);transition:width .5s var(--ease)}
+
+/* 分段選單：選取色塊會滑動 */
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:99px;padding:3px;margin-bottom:16px}
+.seg>i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:99px;background:var(--ac);transform:translateX(calc(100%*var(--x)))}
+.seg button{position:relative;min-height:38px;text-align:center;border-radius:99px;font:500 15px/1 var(--head);color:var(--sub);transition:color .25s}
+.seg button::after{content:"";position:absolute;inset:-3px 0}
+.seg button[aria-selected=true]{color:#fff}.seg button:active{opacity:.6}
+.seg small{font-size:13px;margin-left:3px}
+.sheet .seg,.spec .seg{background:var(--t12)}
+
+/* 客戶與搜尋 */
+.srch{display:flex;align-items:center;gap:7px;flex:1;height:40px;padding:0 12px;border-radius:12px;background:var(--t12);color:var(--sub)}
+.srch svg.i{width:19px;height:19px}.srch:focus-within{box-shadow:0 0 0 2px var(--t60)}
+.srch input{flex:1;border:0;background:none;outline:0;color:var(--ink);height:100%;padding:0}
+input::placeholder,textarea::placeholder{color:#756D64}
+.find{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ib .bd{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;border-radius:9px;background:var(--ac);color:#fff;font:500 11px/16px var(--head);text-align:center}
+.who{display:grid;justify-items:center;text-align:center;margin:0 0 18px}.who .av{width:76px;height:76px;margin-bottom:10px}.who .av svg.i{width:38px;height:38px;stroke-width:1.3}
+.who h1{font-size:26px;line-height:1.3}.who p{color:var(--sub);font-size:15px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.quick button{display:grid;justify-items:center;gap:4px;padding:10px 0 8px;border-radius:var(--r);background:var(--card);color:var(--ac);font:500 13px/1.3 var(--head);transition:transform .2s var(--ease),background-color .2s}
+.quick button:active{transform:scale(.96);background:var(--t12)}
+.tl{padding:16px var(--pad) 2px;background:var(--card);border-radius:var(--r)}
+.tl li{position:relative;padding:0 0 18px 20px}.tl li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--sand)}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:3.5px;top:20px;bottom:-4px;width:1px;background:var(--hair)}
+.tl b{display:block;font-size:15px}.tl .m{color:var(--sub);font-size:14px}
+.float{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 72px);display:flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 20px;border-radius:99px;background:rgba(236,233,229,.74);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 6px 20px -8px rgba(50,40,28,.3);font:500 16px/1 var(--head);white-space:nowrap;transition:scale .2s var(--ease)}
+.float i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff}.float i svg.i{width:20px;height:20px}
+.float:active{scale:.97}.float:active i{background:var(--ac-d)}
+
+/* 案件 */
+.now{background:var(--card);border-radius:var(--r);padding:18px var(--pad) var(--pad)}
+.now .sub{font-size:14px}.now h2{font-size:22px;margin:2px 0 4px}.now .btn{margin-top:16px}
+.st{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:500 13px/1 var(--head);color:var(--sub);background:var(--t12)}
+.st.y{background:var(--ac);color:#fff}.st.w{background:var(--warn-t);color:var(--warn)}.st svg.i{width:15px;height:15px;stroke-width:2.2}
+
+/* 底部選單 */
+.tabs{position:absolute;z-index:4;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:5px 6px calc(var(--sb) + 5px);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-top:.5px solid rgba(70,60,48,.18);--ko:#F8F6F4}
+.tabs button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:50px;color:#756D64;font:500 11.5px/1.3 var(--head);transition:color .2s,transform .2s var(--ease)}
+.tabs svg.i{width:26px;height:26px;stroke-width:1.5}.tabs button:active{transform:scale(.94)}.tabs .solid,.tabs .add{color:var(--ac)}
+
+/* 面板 */
+.veil{position:absolute;inset:0;background:rgba(30,25,20,.28);z-index:10;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;max-height:calc(100% - var(--st) - 6px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:28px 28px 0 0;padding:0 var(--pad) calc(var(--sb) + 20px);scrollbar-width:none}
+.sheet.up{animation:up .42s var(--ease)}.sheet.full{height:calc(100% - var(--st) - 6px)}
+@keyframes up{from{transform:translateY(100%)}}
+.hd{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:60px;margin:0 calc(var(--pad)*-1) 6px;padding:10px 12px 4px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hd::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:#CFC9C1}
+.hd h2{font-size:17px;outline:0;text-align:center}.hd .rt{justify-self:end}.hd .t{font-size:16px}
+.sheet h3{font-size:15px;color:var(--sub);margin:22px 4px 8px;display:flex;justify-content:space-between;gap:8px}.sheet h3 small{font:400 14px/1.6 var(--body)}
+.sheet>p{color:var(--sub);text-align:center;margin:0 8px}
+.stack{display:grid;gap:10px;margin-top:20px}
+.step3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 4px 4px}.step3 i{height:4px;border-radius:4px;background:var(--t20);transition:background-color .3s}.step3 i.y{background:var(--ac)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative;flex:none;min-height:38px;padding:0 15px;border-radius:99px;background:var(--card);font:400 15px/1 var(--head);transition:transform .2s var(--ease),background-color .2s,color .2s}
+.chip::after{content:"";position:absolute;inset:-4px -2px}
+.chip:active{transform:scale(.96)}.chip[aria-pressed=true]{background:var(--ac);color:#fff}
+.chip:disabled{color:#A39C93}
+.fld{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 var(--pad);position:relative}
+.fld+.fld::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--hair);transform:scaleY(.6)}
+.fld span{flex:none}.fld input,.fld select{flex:1;border:0;background:none;outline:0;text-align:right;min-height:48px;padding:0;color:var(--ac);appearance:none;-webkit-appearance:none}
+.fld:focus-within{background:var(--t06)}
+textarea{display:block;width:100%;min-height:92px;border:0;outline:0;resize:none;border-radius:var(--r);background:var(--card);padding:13px var(--pad)}textarea:focus-visible{box-shadow:0 0 0 2px var(--t60)}
+.sw{flex:none;position:relative;width:51px;height:31px;border-radius:99px;background:#D8D2CB;transition:background-color .25s}.sw::before{content:"";position:absolute;inset:-7px}
+.sw i,.sw[aria-checked=true]>i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(40,30,20,.2);transition:transform .25s var(--ease)}.sw[aria-checked=true]{background:var(--ac)}.sw[aria-checked=true]>i{transform:translateX(20px)}
+.punch{display:grid;justify-items:center;text-align:center;gap:4px;padding:20px var(--pad) 16px;background:var(--card);border-radius:var(--r)}.punch .av{width:52px;height:52px;margin-bottom:4px}.punch .av.ok{background:var(--ok-t);color:var(--ok)}.punch .btn.w{margin-top:12px}
+.hint{font-size:14px;color:var(--sub);text-align:center;margin-top:10px;min-height:21px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.cmp div{background:var(--card);border-radius:var(--r);padding:14px var(--pad)}.cmp span{font-size:14px;color:var(--sub)}.cmp b{display:block;font-size:22px}.cmp .x b{color:var(--bad)}
+.toast{position:absolute;left:50%;translate:-50% 0;max-width:calc(100% - 32px);width:max-content;bottom:calc(var(--sb) + 74px);z-index:20;display:flex;align-items:center;gap:4px;min-height:44px;padding:4px 18px;border-radius:24px;background:rgba(255,255,255,.94);box-shadow:0 0 0 .5px var(--hair),0 10px 30px -10px rgba(50,40,28,.4);font-size:15px;animation:tu .35s var(--ease)}
+@keyframes tu{from{opacity:0;transform:translateY(12px)}}
+.phone:has(.float) .toast{bottom:calc(var(--sb) + 130px)}.toast .btn{margin-right:-10px}
+
+/* 登入 */
+.login{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--st) + 24px) 24px calc(var(--sb) + 24px);overflow:auto;text-align:center;background:linear-gradient(#fff,var(--bg) 60%)}
+.pat{position:absolute;inset:0;width:100%;height:100%;fill:var(--ac);opacity:.035;pointer-events:none;-webkit-mask-image:linear-gradient(#000 20%,transparent 58%);mask-image:linear-gradient(#000 20%,transparent 58%)}
+.login>*:not(.pat){position:relative}.login .lg{margin:auto;padding:32px 0;width:172px}.login .lg svg{display:block;width:100%}
+.login h1{font-size:28px;line-height:1.3}.login h1+p{color:var(--sub);margin-bottom:16px}.login .btn{margin-top:10px}.login small{display:block;margin-top:18px;font-size:14px;color:var(--sub)}
+
+/* 規範 */
+.spec h1{font-size:28px;line-height:1.3}.spec h1+p{color:var(--sub);font-size:15px;margin-top:4px}
+.spec h2{font-size:19px;margin:32px 0 4px}.spec h2+p{color:var(--sub);font-size:14px;margin-bottom:12px}
+.g{background:var(--card);border-radius:var(--r);padding:16px}.g+.g{margin-top:10px}
+.bt{display:grid;grid-template-columns:44px repeat(4,1fr);gap:14px 6px;align-items:center;font-size:13px;color:var(--sub)}.bt .btn{min-height:34px;padding:0 4px!important;font-size:14px}.bt .hh{text-align:center}
+.fb{display:flex;flex-wrap:wrap;gap:8px}.fb .btn{font-size:15px;padding:0 14px}
+.icons{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 4px}.icons div{display:grid;justify-items:center;gap:5px;font-size:12px;color:var(--sub);text-align:center}.icons svg{color:var(--ac)}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;font-size:12px;line-height:1.4}.pal i{display:block;height:44px;border-radius:12px;margin-bottom:5px;box-shadow:inset 0 0 0 1px var(--hair)}.pal .num{color:var(--sub)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.spin{animation-duration:1.6s!important}}
+@media(prefers-reduced-transparency:reduce){.tabs,.cap,.hd,.float{background:var(--bg)}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="app" id="app"></div><div id="over"></div><div id="toast" role="status" aria-live="polite"></div>
+  <div class="sys" aria-hidden="true"><span class="num">9:41</span><i></i><svg viewBox="0 0 66 14"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 1h3v12h-3z"/><path d="M31.500 10.800 29.400 13l-2.200-2.200a3 3 0 0 1 4.300 0zM25 8.500a6.200 6.200 0 0 1 8.800 0l1.500-1.600a8.300 8.300 0 0 0-11.800 0zM22.200 5.500a10.200 10.200 0 0 1 14.400 0L38 4A12.300 12.300 0 0 0 20.800 4z"/><rect x="43.500" y="1.500" width="19" height="11" rx="3.300" fill="none" stroke="#1D1B19" opacity=".45"/><rect x="45" y="3" width="14" height="8" rx="2"/><path d="M64 5v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></div></div>
+  <aside class="spec" id="spec"></aside>
+</div>
+<script>
+{
+const LOGO_V=`<svg viewBox="607.6 193.8 146.5 88.5" role="img" aria-label="KING TILE 鉅成"><path fill="#C2B499" d="M676.16 193.81L657.94 193.81C657.09 193.81 656.39 194.50 656.39 195.36L656.39 222.97L656.39 232.64L656.39 241.19C656.39 242.04 657.09 242.73 657.94 242.73L676.16 242.73C677.01 242.73 677.70 242.04 677.70 241.19L677.70 232.64L677.70 222.97L677.70 195.36C677.70 194.50 677.01 193.81 676.16 193.81Z"/><path fill="#C2B499" d="M703.77 193.81L685.55 193.81C684.70 193.81 684.01 194.50 684.01 195.36L684.01 213.57C684.01 214.43 684.70 215.12 685.55 215.12L699.14 215.12C702.55 215.12 705.31 212.35 705.31 208.94L705.31 195.36C705.31 194.50 704.62 193.81 703.77 193.81Z"/><path fill="#C2B499" d="M699.14 221.42L685.55 221.42C684.70 221.42 684.01 222.12 684.01 222.97L684.01 241.19C684.01 242.04 684.70 242.73 685.55 242.73L703.77 242.73C704.62 242.73 705.31 242.04 705.31 241.19L705.31 227.60C705.31 224.19 702.55 221.42 699.14 221.42Z"/><path fill="#605545" d="M615.26 271.27L622.84 262.73C623.22 262.29 622.92 261.68 622.37 261.68L619.47 261.68C619.21 261.68 619.03 261.83 618.92 261.97L611.60 270.22L611.60 262.38C611.60 262.00 611.28 261.68 610.90 261.68L608.34 261.68C607.93 261.68 607.64 262.00 607.64 262.38L607.64 281.32C607.64 281.70 607.93 282.02 608.34 282.02L610.90 282.02C611.28 282.02 611.60 281.70 611.60 281.32L611.60 272.46L619.18 281.81C619.24 281.90 619.41 282.02 619.70 282.02L622.87 282.02C623.45 282.02 623.68 281.38 623.39 281.00L615.26 271.27Z"/><path fill="#605545" d="M632.17 261.68L629.46 261.68C629.17 261.68 628.91 261.94 628.91 262.23L628.91 281.47C628.91 281.76 629.17 282.02 629.46 282.02L632.17 282.02C632.46 282.02 632.72 281.76 632.72 281.47L632.72 262.23C632.72 261.94 632.46 261.68 632.17 261.68Z"/><path fill="#605545" d="M656.95 261.68L654.27 261.68C653.95 261.68 653.72 261.94 653.72 262.23L653.72 274.23L653.69 274.23L643.31 262.05C643.12 261.82 642.84 261.68 642.54 261.68L640.85 261.68C640.57 261.68 640.33 261.92 640.33 262.20L640.33 281.47C640.33 281.77 640.58 282.02 640.88 282.02L643.53 282.02C643.84 282.02 644.08 281.76 644.08 281.47L644.08 268.97L644.11 268.97L654.82 281.71C654.97 281.90 655.20 282.02 655.45 282.02L656.95 282.02C657.25 282.02 657.50 281.77 657.50 281.47L657.50 262.23C657.50 261.93 657.25 261.68 656.95 261.68Z"/><path fill="#605545" d="M681.00 271.94L675.42 271.94C675.11 271.94 674.87 272.17 674.87 272.49L674.87 274.78C674.87 275.07 675.11 275.31 675.42 275.31L677.75 275.31L677.75 277.78C677.17 278.01 675.92 278.50 674.29 278.50C670.63 278.50 667.76 275.45 667.76 271.85C667.76 268.22 670.63 265.11 674.26 265.11C675.86 265.11 677.40 265.69 678.65 266.79C678.91 267.03 679.17 267.03 679.40 266.79L681.21 264.91C681.44 264.67 681.41 264.33 681.18 264.09C679.20 262.41 676.70 261.39 674.09 261.39C668.31 261.39 663.66 266.07 663.66 271.88C663.66 277.69 668.31 282.28 674.09 282.28C678.30 282.28 681.29 280.39 681.29 280.39C681.41 280.30 681.53 280.16 681.53 279.93L681.53 272.49C681.53 272.20 681.29 271.94 681.00 271.94Z"/><path fill="#605545" d="M707.99 261.68L695.29 261.68C694.97 261.68 694.74 261.94 694.74 262.23L694.74 264.62C694.74 264.91 694.97 265.17 695.29 265.17L699.73 265.17L699.73 281.47C699.73 281.76 700.00 282.02 700.29 282.02L702.99 282.02C703.28 282.02 703.54 281.76 703.54 281.47L703.54 265.17L707.99 265.17C708.31 265.17 708.54 264.91 708.54 264.62L708.54 262.23C708.54 261.94 708.31 261.68 707.99 261.68Z"/><path fill="#605545" d="M717.81 261.68L715.10 261.68C714.81 261.68 714.55 261.94 714.55 262.23L714.55 281.47C714.55 281.76 714.81 282.02 715.10 282.02L717.81 282.02C718.10 282.02 718.36 281.76 718.36 281.47L718.36 262.23C718.36 261.94 718.10 261.68 717.81 261.68Z"/><path fill="#605545" d="M736.49 278.53L729.08 278.53L729.08 262.23C729.08 261.94 728.82 261.68 728.53 261.68L725.85 261.68C725.53 261.68 725.30 261.94 725.30 262.23L725.30 281.47C725.30 281.76 725.53 282.02 725.85 282.02L736.49 282.02C736.81 282.02 737.04 281.76 737.04 281.47L737.04 279.08C737.04 278.79 736.81 278.53 736.49 278.53Z"/><path fill="#605545" d="M753.51 265.17C753.83 265.17 754.06 264.91 754.06 264.62L754.06 262.23C754.06 261.94 753.83 261.68 753.51 261.68L741.69 261.68C741.37 261.68 741.14 261.94 741.14 262.23L741.14 281.47C741.14 281.76 741.37 282.02 741.69 282.02L753.51 282.02C753.83 282.02 754.06 281.76 754.06 281.47L754.06 279.08C754.06 278.79 753.83 278.53 753.51 278.53L744.91 278.53L744.91 273.45L752.09 273.45C752.38 273.45 752.64 273.21 752.64 272.90L752.64 270.48C752.64 270.19 752.38 269.93 752.09 269.93L744.91 269.93L744.91 265.17L753.51 265.17Z"/></svg>`, LOGO_H=`<svg viewBox="75.4 446.0 223.2 52.0" role="img" aria-label="KING TILE 鉅成"><path fill="#C2B499" d="M96.37 446.00L77.02 446.00C76.11 446.00 75.38 446.74 75.38 447.64L75.38 476.97L75.38 487.24L75.38 496.32C75.38 497.23 76.11 497.96 77.02 497.96L96.37 497.96C97.27 497.96 98.01 497.23 98.01 496.32L98.01 487.24L98.01 476.97L98.01 447.64C98.01 446.74 97.27 446.00 96.37 446.00Z"/><path fill="#C2B499" d="M125.70 446.00L106.35 446.00C105.44 446.00 104.71 446.74 104.71 447.64L104.71 466.99C104.71 467.90 105.44 468.63 106.35 468.63L120.78 468.63C124.40 468.63 127.34 465.70 127.34 462.07L127.34 447.64C127.34 446.74 126.60 446.00 125.70 446.00Z"/><path fill="#C2B499" d="M120.78 475.33L106.35 475.33C105.44 475.33 104.71 476.06 104.71 476.97L104.71 496.32C104.71 497.23 105.44 497.96 106.35 497.96L125.70 497.96C126.60 497.96 127.34 497.23 127.34 496.32L127.34 481.89C127.34 478.27 124.40 475.33 120.78 475.33Z"/><path fill="#605545" d="M160.07 458.41L167.68 449.84C168.06 449.41 167.77 448.79 167.22 448.79L164.30 448.79C164.04 448.79 163.86 448.94 163.75 449.08L156.40 457.36L156.40 449.49C156.40 449.11 156.08 448.79 155.70 448.79L153.13 448.79C152.73 448.79 152.44 449.11 152.44 449.49L152.44 468.50C152.44 468.88 152.73 469.20 153.13 469.20L155.70 469.20C156.08 469.20 156.40 468.88 156.40 468.50L156.40 459.61L164.01 469.00C164.07 469.08 164.24 469.20 164.53 469.20L167.71 469.20C168.29 469.20 168.53 468.56 168.24 468.18L160.07 458.41Z"/><path fill="#605545" d="M174.33 469.20L177.04 469.20C177.33 469.20 177.60 468.94 177.60 468.65L177.60 449.35C177.60 449.06 177.33 448.79 177.04 448.79L174.33 448.79C174.04 448.79 173.78 449.06 173.78 449.35L173.78 468.65C173.78 468.94 174.04 469.20 174.33 469.20Z"/><path fill="#605545" d="M200.41 469.20L201.91 469.20C202.22 469.20 202.47 468.95 202.47 468.65L202.47 449.35C202.47 449.04 202.22 448.79 201.91 448.79L199.23 448.79C198.91 448.79 198.68 449.06 198.68 449.35L198.68 461.39L198.65 461.39L188.23 449.17C188.04 448.93 187.75 448.79 187.45 448.79L185.76 448.79C185.47 448.79 185.24 449.03 185.24 449.32L185.24 468.65C185.24 468.95 185.49 469.20 185.79 469.20L188.44 469.20C188.76 469.20 189.00 468.94 189.00 468.65L189.00 456.11L189.03 456.11L199.77 468.89C199.93 469.09 200.16 469.20 200.41 469.20Z"/><path fill="#605545" d="M226.05 459.08L220.45 459.08C220.13 459.08 219.90 459.32 219.90 459.64L219.90 461.94C219.90 462.23 220.13 462.47 220.45 462.47L222.79 462.47L222.79 464.94C222.20 465.18 220.95 465.67 219.32 465.67C215.65 465.67 212.76 462.61 212.76 459.00C212.76 455.35 215.65 452.23 219.29 452.23C220.89 452.23 222.44 452.82 223.69 453.92C223.95 454.16 224.22 454.16 224.45 453.92L226.26 452.03C226.49 451.80 226.46 451.45 226.23 451.21C224.24 449.52 221.74 448.50 219.11 448.50C213.31 448.50 208.65 453.20 208.65 459.03C208.65 464.86 213.31 469.46 219.11 469.46C223.34 469.46 226.34 467.57 226.34 467.57C226.46 467.48 226.58 467.33 226.58 467.10L226.58 459.64C226.58 459.35 226.34 459.08 226.05 459.08Z"/><path fill="#605545" d="M247.95 468.65L247.95 452.29L252.41 452.29C252.73 452.29 252.96 452.03 252.96 451.74L252.96 449.35C252.96 449.06 252.73 448.79 252.41 448.79L239.67 448.79C239.35 448.79 239.12 449.06 239.12 449.35L239.12 451.74C239.12 452.03 239.35 452.29 239.67 452.29L244.13 452.29L244.13 468.65C244.13 468.94 244.39 469.20 244.68 469.20L247.39 469.20C247.69 469.20 247.95 468.94 247.95 468.65Z"/><path fill="#605545" d="M262.26 448.79L259.55 448.79C259.26 448.79 259.00 449.06 259.00 449.35L259.00 468.65C259.00 468.94 259.26 469.20 259.55 469.20L262.26 469.20C262.56 469.20 262.82 468.94 262.82 468.65L262.82 449.35C262.82 449.06 262.56 448.79 262.26 448.79Z"/><path fill="#605545" d="M281.01 465.70L273.58 465.70L273.58 449.35C273.58 449.06 273.31 448.79 273.02 448.79L270.34 448.79C270.02 448.79 269.79 449.06 269.79 449.35L269.79 468.65C269.79 468.94 270.02 469.20 270.34 469.20L281.01 469.20C281.33 469.20 281.56 468.94 281.56 468.65L281.56 466.26C281.56 465.96 281.33 465.70 281.01 465.70Z"/><path fill="#605545" d="M298.10 452.29C298.42 452.29 298.65 452.03 298.65 451.74L298.65 449.35C298.65 449.06 298.42 448.79 298.10 448.79L286.23 448.79C285.91 448.79 285.68 449.06 285.68 449.35L285.68 468.65C285.68 468.94 285.91 469.20 286.23 469.20L298.10 469.20C298.42 469.20 298.65 468.94 298.65 468.65L298.65 466.26C298.65 465.96 298.42 465.70 298.10 465.70L289.47 465.70L289.47 460.60L296.67 460.60C296.96 460.60 297.22 460.37 297.22 460.05L297.22 457.63C297.22 457.34 296.96 457.07 296.67 457.07L289.47 457.07L289.47 452.29L298.10 452.29Z"/><path fill="#605545" d="M153.98 492.30C154.28 492.23 155.00 492.00 155.00 492.00C155.07 491.98 155.11 491.92 155.10 491.85C154.99 491.02 154.80 490.20 154.57 489.49C154.55 489.43 154.48 489.38 154.39 489.41C154.20 489.46 153.64 489.59 153.40 489.67C153.30 489.70 153.29 489.75 153.31 489.83C153.60 490.75 153.72 491.52 153.80 492.19C153.81 492.27 153.87 492.33 153.98 492.30Z"/><path fill="#605545" d="M154.92 484.56C155.33 484.08 155.82 483.38 156.37 482.46C156.97 483.08 157.52 483.78 158.05 484.56L154.92 484.56M161.87 486.67H164.58V489.20H161.87ZM167.05 492.94L161.87 492.94L161.87 490.90L166.23 490.90C166.31 490.90 166.38 490.83 166.38 490.75L166.38 485.11C166.38 485.04 166.31 484.97 166.23 484.97L161.87 484.97L161.87 483.14L166.81 483.14C166.89 483.14 166.95 483.08 166.95 483.00L166.95 481.56C166.95 481.48 166.89 481.42 166.81 481.42L159.41 481.42C159.34 481.42 159.27 481.48 159.27 481.56L159.27 483.05C159.27 483.13 159.32 483.14 159.39 483.14L160.03 483.14L160.03 492.94L159.33 492.94C159.33 492.94 159.29 492.48 159.24 492.11C159.23 492.04 159.18 491.99 159.09 492.01C158.70 492.07 157.29 492.36 157.08 492.41L157.08 488.81L159.09 488.81C159.16 488.81 159.23 488.75 159.23 488.67L159.23 487.38C159.23 487.30 159.16 487.24 159.09 487.24L157.08 487.24L157.08 486.11L158.61 486.11C158.67 486.11 158.70 486.09 158.70 486.00L158.70 484.82L159.63 483.87C159.68 483.83 159.69 483.75 159.65 483.70C159.33 483.27 158.00 481.71 157.01 480.82C156.95 480.77 156.87 480.74 156.79 480.74L155.51 480.74C155.42 480.74 155.34 480.79 155.30 480.88C154.89 481.69 153.70 483.59 152.56 484.60C152.50 484.66 152.50 484.75 152.56 484.80C152.80 485.03 153.36 485.69 153.52 485.86C153.65 486.00 153.71 485.96 153.94 485.62L153.94 486.04C153.94 486.09 153.96 486.11 153.99 486.11L155.45 486.11L155.45 487.24L153.22 487.24C153.14 487.24 153.08 487.30 153.08 487.38L153.08 488.67C153.08 488.75 153.14 488.81 153.22 488.81L155.45 488.81L155.45 492.72C154.20 492.95 153.37 493.10 152.98 493.17C152.91 493.18 152.88 493.25 152.89 493.31L153.19 494.75C153.20 494.83 153.27 494.87 153.35 494.86C154.21 494.67 159.05 493.62 159.14 493.60L159.14 494.48C159.14 494.56 159.18 494.64 159.28 494.64L167.05 494.64C167.13 494.64 167.19 494.58 167.19 494.50L167.19 493.08C167.19 493.00 167.13 492.94 167.05 492.94Z"/><path fill="#605545" d="M158.04 489.28C157.96 489.26 157.88 489.31 157.87 489.39C157.71 490.13 157.50 490.88 157.35 491.53C157.33 491.63 157.38 491.69 157.45 491.71C157.73 491.79 158.01 491.84 158.41 491.96C158.53 492.01 158.57 491.95 158.60 491.86C158.78 491.26 158.99 490.59 159.27 489.75C159.30 489.68 159.25 489.59 159.17 489.57L158.04 489.28Z"/><path fill="#605545" d="M185.95 491.12C185.45 491.00 185.07 490.92 184.67 490.83C184.59 490.81 184.51 490.86 184.50 490.94C184.44 491.50 184.16 493.18 183.88 493.18C183.41 493.17 182.93 492.58 182.44 491.41C183.54 489.93 184.30 488.82 184.95 486.86C184.97 486.79 184.92 486.70 184.84 486.68L183.28 486.29C183.21 486.27 183.13 486.32 183.11 486.39C182.74 487.57 182.40 488.25 181.78 489.10C181.50 487.73 181.29 486.62 181.16 485.16L185.79 485.16C185.87 485.16 185.93 485.09 185.93 485.02L185.93 483.47C185.93 483.39 185.87 483.33 185.79 483.33L181.04 483.33C181.01 482.55 181.00 481.56 181.01 480.88C181.01 480.80 180.94 480.74 180.87 480.74L179.22 480.74C179.14 480.74 179.07 480.80 179.07 480.88C179.08 481.43 179.10 482.40 179.13 483.33L172.97 483.33C172.90 483.33 172.83 483.39 172.83 483.47L172.83 487.54L172.83 487.93C172.81 490.68 172.40 492.70 171.60 494.02C171.57 494.06 171.58 494.12 171.63 494.15C171.87 494.32 172.62 494.88 173.00 495.25C173.06 495.30 173.14 495.30 173.18 495.23C174.15 493.71 174.68 491.58 174.77 488.41L176.78 488.41C176.74 490.14 176.78 490.21 176.64 490.42C176.55 490.53 176.40 490.59 176.19 490.60C175.83 490.60 175.78 490.58 175.33 490.55C175.25 490.55 175.23 490.62 175.24 490.68C175.39 491.23 175.52 491.63 175.68 492.16C175.70 492.22 175.77 492.27 175.83 492.27C176.61 492.29 176.81 492.27 177.14 492.22C177.60 492.14 177.96 491.93 178.21 491.60C178.27 491.53 178.33 491.43 178.38 491.30C178.56 490.76 178.54 490.08 178.58 487.43C178.58 487.18 178.58 487.00 178.59 486.88C178.59 486.79 178.57 486.73 178.44 486.73L174.77 486.73L174.77 485.16L179.26 485.16C179.47 487.69 179.82 489.46 180.31 491.09C179.47 492.06 178.47 492.86 177.31 493.51C177.23 493.56 177.21 493.66 177.28 493.73C177.53 493.99 178.13 494.63 178.41 495.01C178.46 495.07 178.53 495.08 178.60 495.04C179.55 494.45 180.39 493.77 181.11 493.01C181.84 494.36 182.71 495.04 183.73 495.05C184.31 495.05 184.76 494.91 185.07 494.63C185.56 494.20 185.89 492.87 186.06 491.28C186.07 491.21 186.01 491.14 185.95 491.12Z"/><path fill="#605545" d="M182.42 482.41L185.08 482.41C185.16 482.41 185.22 482.35 185.22 482.27L185.22 480.88C185.22 480.80 185.16 480.74 185.08 480.74L182.42 480.74C182.34 480.74 182.28 480.80 182.28 480.88L182.28 482.27C182.28 482.35 182.34 482.41 182.42 482.41Z"/><path fill="#605545" d="M223.61 483.27L211.87 483.27C211.79 483.27 211.72 483.33 211.72 483.41L211.72 486.87C211.49 486.15 211.17 485.45 210.76 484.77C210.73 484.71 210.65 484.69 210.58 484.71L209.38 485.23C209.31 485.26 209.28 485.35 209.32 485.43C209.77 486.29 210.01 487.05 210.23 487.75C210.29 487.93 210.35 487.95 210.50 487.89C210.91 487.70 211.72 487.32 211.72 487.32L211.72 487.69C211.72 488.26 211.71 488.48 211.69 488.79C210.91 489.16 210.13 489.49 209.36 489.79C209.30 489.82 209.26 489.89 209.28 489.96L209.71 491.47C209.74 491.56 209.83 491.60 209.91 491.56C210.39 491.32 210.91 491.05 211.47 490.74C211.19 492.01 210.63 493.06 209.80 493.89C209.74 493.95 209.75 494.04 209.81 494.09C210.09 494.30 210.70 494.78 210.91 495.01C210.96 495.07 211.05 495.07 211.11 495.02C212.69 493.50 213.48 491.07 213.49 487.70L213.49 484.83L223.61 484.83C223.69 484.83 223.75 484.77 223.75 484.69L223.75 483.41C223.75 483.33 223.69 483.27 223.61 483.27Z"/><path fill="#605545" d="M221.49 489.66L221.49 491.84C220.92 491.31 220.36 490.97 219.26 490.56C219.32 490.43 219.34 489.96 219.39 489.66L221.49 489.66ZM216.00 492.12L216.00 489.66L217.78 489.66C217.61 490.71 217.02 491.61 216.00 492.12ZM223.52 485.80L214.51 485.80C214.43 485.80 214.36 485.86 214.36 485.94L214.36 487.10C214.36 487.17 214.43 487.24 214.51 487.24L217.84 487.24L217.84 488.24L214.51 488.24C214.43 488.24 214.37 488.31 214.37 488.39L214.37 495.03C214.37 495.11 214.43 495.17 214.51 495.17L215.86 495.17C215.94 495.17 216.00 495.11 216.00 495.03L216.00 492.57C216.22 492.77 216.44 492.98 216.62 493.23C216.66 493.29 216.73 493.33 216.86 493.25C217.63 492.74 218.41 492.14 218.85 491.48C219.55 492.06 220.01 492.56 220.40 492.95C220.48 493.03 220.54 493.04 220.64 492.95C220.87 492.72 221.49 492.15 221.49 492.15L221.49 493.29C221.48 493.42 221.39 493.49 221.22 493.51C220.99 493.52 220.25 493.50 219.89 493.50C219.80 493.50 219.76 493.56 219.80 493.66C219.92 493.98 220.19 494.70 220.30 495.05C220.32 495.12 220.38 495.16 220.44 495.16C221.41 495.16 222.10 495.07 222.53 494.90C222.60 494.87 222.67 494.83 222.74 494.79C223.07 494.58 223.24 494.16 223.24 493.54L223.24 488.39C223.24 488.31 223.18 488.24 223.10 488.24L219.45 488.24L219.45 487.24L223.52 487.24C223.60 487.24 223.66 487.17 223.66 487.10L223.66 485.94C223.66 485.86 223.60 485.80 223.52 485.80Z"/><path fill="#605545" d="M251.99 489.15C251.65 489.29 250.87 489.62 250.70 489.69L250.70 486.03L252.13 486.03C252.21 486.03 252.28 485.97 252.28 485.89L252.28 484.42C252.28 484.34 252.21 484.28 252.13 484.28L250.70 484.28L250.70 481.61C250.70 481.53 250.64 481.47 250.56 481.47L249.14 481.47C249.06 481.47 249.00 481.53 249.00 481.61L249.00 484.28L247.33 484.28C247.25 484.28 247.18 484.34 247.18 484.42L247.18 485.89C247.18 485.97 247.25 486.03 247.33 486.03L249.00 486.03L249.00 490.38C248.09 490.74 247.46 490.98 247.12 491.11C247.04 491.13 247.01 491.21 247.04 491.29L247.67 492.87C247.70 492.95 247.79 492.98 247.87 492.95C249.62 492.13 251.14 491.40 252.45 490.75C252.51 490.72 252.54 490.65 252.52 490.59L252.18 489.24C252.16 489.16 252.07 489.11 251.99 489.15Z"/><path fill="#605545" d="M261.59 491.94C261.11 491.76 260.82 491.61 260.29 491.38C260.18 491.33 260.11 491.44 260.10 491.50C260.04 492.14 259.96 492.57 259.85 492.80C259.70 493.09 259.40 493.24 258.97 493.24L255.99 493.24C255.59 493.24 255.31 493.19 255.16 493.10C254.99 492.99 254.91 492.68 254.91 492.18L254.91 487.42L256.19 486.86L256.19 491.45C256.19 491.53 256.25 491.59 256.33 491.59L257.76 491.59C257.83 491.59 257.90 491.53 257.90 491.45L257.90 486.12L259.24 485.53C259.24 487.58 259.22 488.77 259.18 489.11C259.18 489.13 259.18 489.16 259.17 489.19C259.12 489.36 259.01 489.45 258.85 489.44C258.76 489.44 258.60 489.44 258.26 489.42C258.16 489.42 258.13 489.50 258.14 489.56C258.24 489.94 258.36 490.28 258.47 490.83C258.49 490.91 258.55 490.97 258.63 490.97C259.28 490.96 259.77 490.89 260.10 490.74C260.58 490.54 260.84 490.12 260.89 489.46C260.96 488.87 261.00 487.09 261.00 484.12C261.00 484.07 260.97 484.02 260.92 484.00L259.87 483.44C259.83 483.42 259.79 483.41 259.75 483.43L257.90 484.23L257.90 480.85C257.90 480.77 257.83 480.71 257.76 480.71L256.33 480.71C256.25 480.71 256.19 480.77 256.19 480.85L256.19 484.97L254.91 485.52L254.91 482.35C254.91 482.27 254.84 482.21 254.76 482.21L253.28 482.21C253.20 482.21 253.14 482.27 253.14 482.35L253.14 486.18C253.14 486.23 253.10 486.29 253.05 486.31L251.76 486.85C251.68 486.88 251.65 486.96 251.68 487.04L252.24 488.40C252.24 488.40 252.31 488.55 252.46 488.49C252.69 488.39 253.14 488.19 253.14 488.19L253.14 492.17C253.14 493.15 253.30 493.84 253.62 494.24C253.98 494.67 254.72 494.88 255.83 494.88L259.12 494.88C259.90 494.88 260.47 494.72 260.84 494.40C261.27 494.02 261.56 493.26 261.70 492.11C261.71 492.03 261.66 491.97 261.59 491.94Z"/><path fill="#605545" d="M276.75 490.35C276.19 489.50 275.73 488.44 275.37 487.19L278.03 487.19C277.75 488.31 277.32 489.37 276.75 490.35ZM277.91 491.83C278.94 490.28 279.76 488.06 280.17 485.72C280.18 485.63 280.11 485.55 280.02 485.55L278.62 485.53L274.18 485.53L274.18 483.34L280.04 483.34C280.11 483.34 280.18 483.28 280.18 483.20L280.18 481.77C280.18 481.70 280.11 481.63 280.04 481.63L272.57 481.63C272.49 481.63 272.42 481.70 272.42 481.77L272.42 486.00C272.42 486.31 272.42 486.60 272.41 486.88C272.35 490.01 271.75 492.37 270.61 493.94C270.56 494.00 270.58 494.09 270.64 494.13C270.93 494.32 271.62 494.79 271.88 495.04C271.94 495.11 272.03 495.11 272.08 495.04C273.18 493.53 273.85 491.33 274.09 488.43C274.52 489.74 275.05 490.88 275.67 491.83C274.99 492.60 274.21 493.21 273.33 493.66C273.25 493.70 273.23 493.80 273.30 493.86C273.60 494.16 273.90 494.55 274.19 495.04C274.23 495.11 274.33 495.14 274.40 495.10C275.29 494.58 276.08 493.97 276.76 493.27C277.49 494.05 278.32 494.69 279.27 495.17C279.34 495.15 279.39 495.13 279.47 495.11C279.77 494.59 280.10 494.17 280.46 493.83C280.53 493.76 280.51 493.65 280.42 493.61C279.49 493.19 278.65 492.60 277.91 491.83Z"/><path fill="#605545" d="M271.09 490.48C271.33 490.17 271.97 489.27 271.97 489.27C272.01 489.22 272.01 489.16 271.98 489.11C271.71 488.73 270.52 487.07 270.01 486.45L270.01 485.59L271.60 485.59C271.68 485.59 271.75 485.53 271.75 485.45L271.75 484.04C271.75 483.96 271.68 483.90 271.60 483.90L270.01 483.90L270.01 480.87C270.01 480.79 269.94 480.73 269.87 480.73L268.41 480.73C268.33 480.73 268.27 480.79 268.27 480.87L268.27 483.90L266.39 483.90C266.31 483.90 266.24 483.96 266.24 484.04L266.24 485.45C266.24 485.53 266.31 485.59 266.39 485.59L268.10 485.59C268.03 485.88 267.95 486.19 267.86 486.50C267.33 488.26 266.68 489.66 265.91 490.71C265.88 490.76 265.88 490.83 265.91 490.88C266.25 491.44 266.46 491.87 266.64 492.31C266.66 492.37 266.80 492.38 266.84 492.32C267.31 491.61 267.79 490.60 268.27 489.26L268.27 495.02C268.27 495.09 268.33 495.16 268.41 495.16L269.87 495.16C269.94 495.16 270.01 495.09 270.01 495.02L270.01 488.66C270.42 489.40 270.72 490.01 270.94 490.45C270.99 490.54 271.06 490.52 271.09 490.48Z"/><path fill="#605545" d="M219.37 482.33C219.45 482.33 219.52 482.27 219.52 482.19L219.52 480.88C219.52 480.80 219.45 480.74 219.37 480.74L216.19 480.74C216.12 480.74 216.05 480.80 216.05 480.88L216.05 482.19C216.05 482.27 216.12 482.33 216.19 482.33L219.37 482.33Z"/><path fill="#605545" d="M201.71 482.33C201.79 482.33 201.85 482.27 201.85 482.19L201.85 480.88C201.85 480.80 201.79 480.74 201.71 480.74L198.53 480.74C198.45 480.74 198.39 480.80 198.39 480.88L198.39 482.19C198.39 482.27 198.45 482.33 198.53 482.33L201.71 482.33Z"/><path fill="#605545" d="M196.19 483.69L196.19 484.99C196.19 485.06 196.25 485.12 196.33 485.12L204.57 485.12C204.64 485.12 204.71 485.06 204.71 484.99L204.71 483.69C204.71 483.62 204.64 483.56 204.57 483.56L196.33 483.56C196.25 483.56 196.19 483.62 196.19 483.69Z"/><path fill="#605545" d="M205.12 491.60C204.63 491.48 204.33 491.40 203.93 491.31C203.82 491.29 203.77 491.34 203.77 491.43C203.77 492.23 203.75 492.70 203.72 493.00C203.69 493.23 203.65 493.38 203.60 493.45C203.54 493.50 203.47 493.53 203.39 493.54L203.11 493.54C203.06 493.53 203.01 493.50 202.95 493.45C202.91 493.40 202.89 493.21 202.89 492.89L202.89 486.62C202.89 486.54 202.83 486.48 202.75 486.48L197.50 486.48C197.43 486.48 197.36 486.54 197.36 486.62L197.36 489.16C197.36 489.54 197.35 489.88 197.32 490.19C197.15 491.72 196.29 492.70 195.17 493.71C195.10 493.76 195.09 493.85 195.15 493.91C195.16 493.92 195.88 494.67 196.13 495.04C196.17 495.11 196.25 495.12 196.32 495.08C198.17 493.89 199.11 491.93 199.12 489.20L199.12 488.07L201.11 488.07L201.11 492.92C201.11 493.11 201.12 493.29 201.13 493.45C201.16 494.04 201.29 494.46 201.53 494.69C201.78 494.95 202.14 495.09 202.62 495.10L203.51 495.10C203.92 495.10 204.23 495.03 204.45 494.89C204.71 494.70 204.90 494.43 205.01 494.07C205.13 493.55 205.19 492.56 205.22 491.74C205.22 491.68 205.18 491.61 205.12 491.60Z"/><path fill="#605545" d="M196.01 488.94C196.08 488.92 196.13 488.85 196.12 488.78L195.93 487.38C195.92 487.30 195.83 487.24 195.75 487.27C195.06 487.44 194.59 487.56 194.34 487.62L194.34 485.33L195.60 485.33C195.69 485.33 195.74 485.29 195.74 485.17L195.74 483.79C195.74 483.69 195.70 483.63 195.59 483.63L194.34 483.63L194.34 480.88C194.34 480.80 194.28 480.74 194.20 480.74L192.67 480.74C192.59 480.74 192.53 480.80 192.53 480.88L192.53 483.49C192.53 483.56 192.46 483.63 192.39 483.63L190.75 483.63C190.67 483.63 190.61 483.69 190.61 483.77L190.61 485.19C190.61 485.27 190.67 485.33 190.75 485.33L192.39 485.33C192.46 485.33 192.53 485.40 192.53 485.48L192.53 487.96C192.53 488.02 192.48 488.08 192.42 488.10C191.58 488.30 190.94 488.45 190.49 488.54C190.41 488.56 190.37 488.63 190.39 488.71L190.75 490.20C190.77 490.27 190.85 490.32 190.93 490.30L192.53 489.88L192.53 493.19C192.52 493.33 192.43 493.43 192.26 493.48C191.75 493.48 191.32 493.46 190.95 493.46C190.86 493.46 190.85 493.53 190.86 493.57C191.05 494.12 191.25 494.65 191.30 495.02C191.31 495.09 191.38 495.14 191.45 495.14C192.53 495.13 193.27 495.03 193.68 494.82C193.75 494.78 193.81 494.74 193.87 494.69C194.19 494.44 194.34 493.93 194.34 493.18L194.34 489.40C194.50 489.36 195.06 489.21 196.01 488.94Z"/><path fill="#605545" d="M238.60 489.75L236.24 489.75L236.34 488.90L238.64 488.90L238.60 489.75ZM238.41 491.95L235.94 491.95C235.98 491.68 236.02 491.39 236.07 491.09L238.49 491.09C238.48 491.33 238.45 491.62 238.41 491.95ZM234.64 489.32C234.62 489.52 234.60 489.66 234.59 489.75L232.37 489.75L232.52 488.90L234.68 488.90C234.67 488.99 234.66 489.13 234.64 489.32ZM234.24 491.95L231.90 491.95L232.10 491.09L234.38 491.09C234.33 491.39 234.28 491.68 234.24 491.95ZM242.53 489.75L242.16 489.75L241.31 489.75L240.36 489.75C240.38 489.42 240.42 488.93 240.46 487.92C240.47 487.84 240.40 487.77 240.32 487.77L231.13 487.77C231.06 487.77 231.00 487.81 230.99 487.88C230.94 488.14 230.82 488.65 230.62 489.75L229.64 489.75L229.04 489.75L228.42 489.75C228.35 489.75 228.29 489.81 228.29 489.88L228.29 490.95C228.29 491.03 228.35 491.09 228.43 491.09L229.04 491.09L229.64 491.09L230.35 491.09C230.19 491.88 229.97 492.78 229.67 493.84C229.64 493.92 229.70 494.01 229.79 494.02C229.79 494.02 230.90 494.12 231.26 494.12C231.37 494.12 231.43 494.09 231.45 493.97C231.52 493.66 231.59 493.32 231.61 493.21L238.16 493.21C238.09 493.47 238.00 493.71 237.90 493.81C237.80 493.90 237.62 493.95 237.37 493.95C236.92 493.95 236.55 493.92 235.98 493.90C235.84 493.89 235.85 494.01 235.86 494.06C235.93 494.45 235.97 494.69 236.00 495.01C236.01 495.08 236.07 495.13 236.14 495.13C237.20 495.17 237.88 495.17 238.20 495.13C238.76 495.07 239.16 494.90 239.41 494.63C239.66 494.36 239.86 493.84 239.99 493.21L240.62 493.21L241.35 493.21L241.84 493.21C241.91 493.21 241.98 493.15 241.98 493.07L241.98 492.10C241.98 492.02 241.91 491.95 241.84 491.95L241.35 491.95L240.62 491.95L240.17 491.95C240.19 491.78 240.22 491.50 240.26 491.09L241.32 491.09L242.16 491.09L242.53 491.09C242.61 491.09 242.68 491.03 242.68 490.95L242.68 489.89C242.68 489.81 242.61 489.75 242.53 489.75Z"/><path fill="#605545" d="M228.82 487.03L229.43 487.03L230.04 487.03L240.93 487.03L241.54 487.03L242.14 487.03C242.22 487.03 242.28 486.96 242.28 486.89L242.28 485.89C242.28 485.81 242.22 485.75 242.14 485.75L241.54 485.75L240.93 485.75L236.35 485.75L236.35 485.03L240.11 485.03L240.60 485.03C240.68 485.03 240.74 484.97 240.74 484.89L240.74 483.90C240.74 483.83 240.68 483.76 240.60 483.76L240.11 483.76L236.35 483.76L236.35 483.11L240.45 483.11L241.22 483.11L241.64 483.11C241.72 483.11 241.79 483.05 241.79 482.97L241.79 481.97C241.79 481.89 241.72 481.83 241.64 481.83L241.22 481.83L241.22 481.83L236.35 481.83L236.35 481.27L236.35 480.87C236.35 480.79 236.28 480.73 236.20 480.73L234.69 480.73C234.61 480.73 234.55 480.79 234.55 480.87L234.55 481.27L234.55 481.83L230.10 481.83L230.10 481.83L229.55 481.83C229.47 481.83 229.41 481.89 229.41 481.97L229.41 482.97C229.41 483.05 229.47 483.11 229.55 483.11L230.10 483.11L230.75 483.11L234.55 483.11L234.55 483.76L230.98 483.76L230.56 483.76C230.48 483.76 230.42 483.83 230.42 483.90L230.42 484.89C230.42 484.97 230.48 485.03 230.56 485.03L230.98 485.03L234.55 485.03L234.55 485.75L230.04 485.75L229.43 485.75L228.82 485.75C228.75 485.75 228.68 485.81 228.68 485.89L228.68 486.89C228.68 486.96 228.75 487.03 228.82 487.03Z"/></svg>`;
+/* 圖示：24 格、1.6 線寬、圓端點。f＝選取時填色，k＝填色後反白的內線 */
+const I={
+home:'<path class="f" d="M4 10.800 12 4l8 6.800V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path class="k" d="M10 20v-5.500h4V20"/>',
+users:'<circle class="f" cx="9" cy="8.200" r="3.400"/><path class="f" d="M2.800 19.300c0-3.300 2.700-5.300 6.200-5.300s6.200 2 6.200 5.300z"/><path d="M15.500 5a3.400 3.400 0 0 1 0 6.400M17.800 14.400c2.100.7 3.400 2.400 3.400 4.900h-2.500"/>',
+pinadd:'<circle class="f" cx="12" cy="12" r="8.700"/><path class="k" d="M12 8v8M8 12h8"/>',
+case:'<rect class="f" x="3.500" y="7.500" width="17" height="12" rx="2.500"/><path d="M8.800 7.500V6a1.700 1.700 0 0 1 1.700-1.700h3A1.700 1.700 0 0 1 15.200 6v1.500"/><path class="k" d="M3.800 12.800h16.400"/>',
+more:'<circle class="f" cx="12" cy="12" r="8.700"/><path class="k" d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.200"/>',
+phone:'<path class="f" d="M7.700 4.200 9.600 8a1.300 1.300 0 0 1-.3 1.500L8 10.700a12.500 12.500 0 0 0 5.300 5.300l1.200-1.300a1.300 1.300 0 0 1 1.500-.3l3.800 1.900c.5.300.8.800.7 1.400a2.900 2.900 0 0 1-2.900 2.500C10.300 20.200 3.800 13.700 3.800 6.400a2.900 2.900 0 0 1 2.500-2.900c.6-.1 1.100.2 1.400.7z"/>',
+chat:'<path class="f" d="M12 4c5 0 8.700 3.200 8.700 7.300s-3.700 7.300-8.700 7.300c-.8 0-1.600-.1-2.300-.2L6 20.500l.3-3.500a7 7 0 0 1-3-5.700C3.300 7.200 7 4 12 4z"/><path class="k" d="M8.500 11.300h.01M12 11.300h.01M15.500 11.300h.01" stroke-width="2.200"/>',
+video:'<rect class="f" x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path class="f" d="m15.500 10.800 5-2.800v8l-5-2.800z"/>',
+nav:'<path class="f" d="M20 4 4.300 10.600l6.900 2.200L13.400 19.700z"/>',
+pin:'<path class="f" d="M12 21s6.800-5.700 6.800-10.900a6.800 6.800 0 0 0-13.600 0C5.200 15.300 12 21 12 21z"/><circle class="k" cx="12" cy="10.100" r="2.300"/>',
+check:'<path d="m5.500 12.500 4.200 4.200L18.500 7.800"/>',
+clock:'<circle class="f" cx="12" cy="12" r="8.700"/><path class="k" d="M12 7v5l3.200 2"/>',
+cal:'<rect class="f" x="3.800" y="5.300" width="16.400" height="14.700" rx="2.800"/><path d="M8 3.300v3.500M16 3.300v3.500"/><path class="k" d="M4.200 10.200h15.600"/>',
+alert:'<path class="f" d="M10.500 4.900 3.300 17.400A1.700 1.700 0 0 0 4.800 20h14.400a1.700 1.700 0 0 0 1.500-2.600L13.500 4.900a1.700 1.700 0 0 0-3 0z"/><path class="k" d="M12 9.500v4M12 16.600v.01"/>',
+back:'<path d="m14.500 5-7 7 7 7"/>',go:'<path d="m9 5 7 7-7 7" stroke-width="2.200"/>',close:'<path d="m7 7 10 10M17 7 7 17"/>',plus:'<path d="M12 5.500v13M5.500 12h13"/>',
+dots:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/>',
+filter:'<path d="M4.500 7.500h15M7.500 12h9M10.500 16.500h3"/>',
+search:'<circle cx="11" cy="11" r="6.300"/><path d="m15.800 15.800 4 4"/>',
+doc:'<path class="f" d="M8 3.500h5.500L19 9v9a2.500 2.500 0 0 1-2.500 2.500H8A2.500 2.500 0 0 1 5.500 18V6A2.500 2.500 0 0 1 8 3.500z"/><path class="k" d="M9 12.500h6M9 16h4"/>',
+note:'<path d="M12 5H7a2.800 2.800 0 0 0-2.800 2.800V17A2.800 2.800 0 0 0 7 19.800h9.200A2.800 2.800 0 0 0 19 17v-5"/><path class="f" d="m10 14 .6-2.900 7.300-7.300a1.600 1.600 0 0 1 2.300 2.300l-7.300 7.300z"/>',
+list:'<path d="M9 7h11M9 12h11M9 17h11M4.500 7h.01M4.500 12h.01M4.500 17h.01"/>',
+lock:'<rect class="f" x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.300 10.500V8a3.700 3.700 0 0 1 7.400 0v2.500"/>',
+swap:'<path d="M4 8.500h15M15.500 5 19 8.500 15.500 12M20 15.500H5M8.500 12 5 15.500 8.500 19"/>',
+photo:'<rect class="f" x="3.500" y="5" width="17" height="14" rx="2.800"/><path class="k" d="m4 16 4.500-4.200 3.500 3.200 3-2.700 5 4.200M15.500 9.200h.01"/>',
+sync:'<path d="M19.300 10.500A7.600 7.600 0 0 0 5.700 8M4.700 13.500A7.600 7.600 0 0 0 18.300 16M5.500 4v4.200h4.200M18.500 20v-4.200h-4.200"/>',
+help:'<circle class="f" cx="12" cy="12" r="8.700"/><path class="k" d="M9.700 9.700a2.300 2.300 0 1 1 3.500 2c-.8.500-1.200.9-1.200 1.800M12 16.400v.01"/>',
+out:'<path d="M10 4.500H7A2.500 2.500 0 0 0 4.500 7v10A2.500 2.500 0 0 0 7 19.500h3M14.500 8l4 4-4 4M18 12H9.500"/>',
+userplus:'<circle class="f" cx="10" cy="8.200" r="3.400"/><path class="f" d="M3.800 19.300c0-3.300 2.700-5.300 6.200-5.300s6.200 2 6.200 5.300z"/><path d="M19 7.500v5M16.500 10h5"/>',
+建商:'<rect class="f" x="5" y="3.500" width="9.500" height="16.500" rx="1.500"/><path class="f" d="M14.500 9.500h3A1.500 1.500 0 0 1 19 11v9h-4.500z"/><path class="k" d="M8.300 7.500h3M8.300 11h3M8.300 14.500h3"/>',
+設計師:'<path class="f" d="m4.500 19.500 1-4.200L15.800 5a2.200 2.200 0 0 1 3.200 3.200L8.700 18.500z"/><path class="k" d="m13.800 7 3.200 3.200"/><path d="M13.500 19.500h6"/>',
+工程行:'<path class="f" d="M14.800 4.300a4.700 4.700 0 0 0-4.300 6.400l-6 6a2.100 2.100 0 0 0 3 3l6-6a4.700 4.700 0 0 0 6-5.900l-2.900 2.500-2.800-2.700z"/>',
+業主:'<path class="f" d="M4 10.800 12 4l8 6.800V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path class="k" d="M12 16.500s-3-1.700-3-3.600c0-1.700 2.200-2 3-.6.8-1.400 3-1.100 3 .6 0 1.900-3 3.600-3 3.600z"/>',
+通路:'<path class="f" d="M5 11v7.200A1.800 1.800 0 0 0 6.800 20h10.400a1.800 1.800 0 0 0 1.800-1.800V11"/><path class="f" d="M5 4.500h14l1.500 4.300a2.200 2.200 0 0 1-2.100 2.200H5.600a2.200 2.200 0 0 1-2.100-2.200z"/><path class="k" d="M10 20v-4.500h4V20"/>',
+經銷商:'<path class="f" d="M4.500 6.500H14v10.700H4.500A1.500 1.500 0 0 1 3 15.700V8a1.500 1.500 0 0 1 1.500-1.500z"/><path class="f" d="M14 10h3.200l3.800 3.500v3.700h-7z"/><circle class="k" cx="7.500" cy="17.300" r="1.900" fill="var(--card)"/><circle class="k" cx="17" cy="17.300" r="1.900" fill="var(--card)"/>'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const MS='<svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></svg>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const NOW='2026-10-15',ME='前霖';
+const add=(d,n)=>{const x=new Date(d+'T00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const md=d=>d?`${+d.slice(5,7)}/${+d.slice(8,10)}`:'';
+const wd=d=>'日一二三四五六'[new Date(d+'T00:00Z').getUTCDay()];
+
+/* 選項與流程：依 12/27 測試站 */
+const WAY=['現場拜訪','電話','LINE','視訊','展會','其他'];
+const AIM=['例行維繫','新客開發','送樣／看樣','場勘丈量','報價說明','議價','追回簽','施工協調','驗收／收款','售後／客訴','其他'];
+const RES=['有興趣，要再比較','要等業主／上層決定','覺得價格偏高','在比較其他品牌','接受報價，準備回簽','已回簽／下單','對品質或交期有疑慮','施工／現場有問題','暫時沒有需求','其他'];
+const NEXT=[['送樣品',3],['出報價',2],['約場勘',3],['追回簽',5],['再次拜訪',7],['電話追蹤',2]];
+const STEP=[['商機','建立案件時自動完成','auto'],['場勘','到場或由設計師、業主提供照片，至少一張','photo'],['報價','新增報價單後自動完成','quote'],['回簽','報價核准後，上傳客戶回簽的照片或 PDF','sign'],['訂貨','向易看下訂貨單後勾選，可填訂貨單號','tick'],['施工安排','確認可施工日期、師傅、料況與車趟','tick'],['留貨','查庫存並預留','tick'],['出貨','貨已出車後勾選','tick'],['完工','至少一張完工照片，送業務主管核准','photo'],['驗收','客戶確認後，填實際施工坪數','tick'],['通知開票','通知財務開電子發票','tick'],['收款','收到完工款後勾選','tick'],['結案','完工後才能結案','tick']];
+const TYPE=['建商','業主','設計師','工程行','通路','經銷商'],LV=['S','A','B','C','D'];
+const seq=n=>Array.from({length:n},(_,i)=>i);
+
+/* 範例資料：全部虛構，沿用 2026/10/24 版 CRM 原型 */
+const S={v:2,tab:'預計拜訪',q:'',ft:'',fl:'',cq:'',cs:'全部',sel:'概要',csel:'流程',sign:'未回簽',mine:'我的',day:NOW,tr:'預定',fo:'未完成',demo:'一',fail:true,open:'',fresh:'',drafts:[],
+ custs:[
+ {id:'a',n:'示例建設 A',t:'建商',ar:'台中市西屯區',o:ME,lv:'S',note:'決策在張總，陳經理負責比價；偏好月結',kv:[['統一編號','12345678'],['開票抬頭','示例建設股份有限公司'],['ERP 客戶碼','C-0012'],['來源','展會']]},
+ {id:'d',n:'示例工程行 D',t:'工程行',ar:'彰化縣',o:ME,lv:'B',note:'',kv:[['統一編號','未填'],['開票抬頭','未填'],['ERP 客戶碼','C-0045'],['來源','網站']]},
+ {id:'g',n:'示例通路 G',t:'通路',ar:'台北市內湖區',o:ME,lv:'A',note:'上架需走通路採購流程',kv:[['統一編號','24681357'],['開票抬頭','示例通路股份有限公司'],['ERP 客戶碼','未對應'],['來源','其他']]},
+ {id:'c',n:'示例設計師 C',t:'設計師',ar:'台中市北區',o:'千晃',lv:'B'},{id:'e',n:'示例客戶 E',t:'業主',ar:'台中市南屯區',o:'千晃',lv:'C'},{id:'f',n:'示例建設 F',t:'建商',ar:'南投縣',o:'千晃',lv:'A'},{id:'h',n:'示例經銷 H',t:'經銷商',ar:'高雄市',o:'千晃',lv:'D'}],
+ cts:[{c:'a',n:'張總',t:'總經理',k:1,p:'0912-000-111'},{c:'a',n:'陳經理',t:'採購經理',p:'04-1234-5678'},{c:'d',n:'吳老闆',t:'負責人',k:1,p:'0933-000-333'},{c:'g',n:'許採購',t:'建材採購',p:'02-2700-0000'}],
+ cases:[{id:'1',no:'0012-2610-002',c:'a',n:'西屯社區 B 棟地板',m:'鈦晶 SPC',sz:'140 坪',ad:'台中市西屯區',st:seq(3),co:'無',src:'未填'},{id:'2',no:'0012-2609-001',c:'a',n:'西屯社區 A 棟地板',m:'鈦晶 SPC',sz:'120 坪',ad:'台中市西屯區',st:seq(9),co:'千晃',src:'未填'},{id:'3',no:'0031-2610-001',c:'g',n:'通路上架提案',m:'鈦晶 SPC',sz:'未填',ad:'台北市內湖區',st:seq(1),co:'無',src:'未填'},{id:'4',no:'0045-2609-001',c:'d',n:'彰化辦公室地板',m:'鈦晶 SPC',sz:'60 坪',ad:'彰化縣',st:seq(3),lost:'改選其他品牌',co:'無',src:'未填'}],
+ notes:[{id:'n3',c:'g',d:'2026-10-14',tm:'09:30',h:'現場拜訪',aim:'新客開發',res:['要等業主／上層決定'],x:'了解上架流程與抽成',nx:'追蹤採購審核結果'},{id:'n1',c:'a',d:'2026-10-13',tm:'10:30',h:'現場拜訪',aim:'施工協調',res:['有興趣，要再比較'],x:'確認 A 棟進場時間；B 棟想看新版 SPC-B 樣品',k:['2','1'],nx:'安排 SPC-B 樣品'},{id:'n2',c:'d',d:'2026-10-13',tm:'15:00',h:'現場拜訪',aim:'例行維繫',res:['在比較其他品牌'],x:'了解改選他牌原因：價差約一成',nx:'暫無下一步'}],
+ tasks:[{id:1,c:'a',x:'跟陳經理確認 B 棟報價',d:'2026-10-14'},{id:2,c:'a',x:'安排 SPC-B 樣品送到 B 棟',d:'2026-10-20'},{id:3,c:'g',x:'追蹤採購審核結果',d:'2026-10-24'}],
+ evs:[{id:'e0',c:'d',k:'電話',d:'2026-10-14',s:'16:00',e:'16:30',t:'確認下一季需求',ad:'',st:''},{id:'e1',c:'a',k:'實體拜訪',d:NOW,s:'10:30',e:'11:30',t:'B 棟報價說明',ad:'台中市西屯區示例路 100 號',st:''},{id:'e2',c:'g',k:'線上',d:NOW,s:'15:00',e:'15:30',t:'上架條件討論',ad:'',st:''},{id:'e3',c:'a',k:'實體拜訪',d:'2026-10-19',s:'14:00',e:'15:00',t:'送 SPC-B 樣品',ad:'台中市西屯區示例路 100 號',st:''},{id:'e4',c:'g',k:'實體拜訪',d:'2026-10-14',s:'09:30',e:'10:30',t:'初次拜訪',ad:'台北市內湖區示例街 8 號',st:'已完成'}],
+ quotes:[{no:'Q2610-004',c:'a',n:'西屯社區 B 棟地板',p:'$420,000',s:'已核准',k:'ok'},{no:'Q2609-011',c:'a',n:'西屯社區 A 棟地板',p:'$360,000',s:'已回簽',k:''},{no:'Q2609-007',c:'d',n:'彰化辦公室地板',p:'$168,000',s:'未成交',k:'bad'}],
+ al:['ship','sync','new']};
+const cu=id=>S.custs.find(c=>c.id===id),ca=id=>S.cases.find(c=>c.id===id),own=c=>c.o===ME;
+const stage=c=>c.lost?'未成交':c.st.includes(8)?'完工':c.st.includes(3)?'回簽':c.st.includes(2)?'報價':'商機';
+const cur=c=>STEP.findIndex((_,i)=>!c.st.includes(i)&&!(c.wait||[]).includes(i));
+const late=()=>S.evs.filter(e=>!e.st&&e.d<NOW);
+/* 共用元件 */
+const view=()=>location.hash.slice(1)||'login',trail=[];
+const go=v=>{if(view()===v)draw();else location.hash=v};
+const none=(t,b='')=>`<div class="none"><p>${t}</p>${b}</div>`;
+const list=(a,e='')=>a.length?`<div class="list">${a.join('')}</div>`:e;
+const row=o=>{const T=o.a?'button':'div';return `<${T} class="row ${o.c||''}" ${o.a?`data-a="${o.a}" data-v="${esc(o.v)}"`:''} ${o.id?`id="${o.id}"`:''} style="--in:${o.av?68:o.i?52:16}px">${o.av||''}${o.i?ic(o.i,'gi'):''}<span class="b"><b>${o.b}</b>${o.m?`<span class="m">${o.m}</span>`:''}${o.x||''}</span>${o.r||''}${o.a&&!o.nc?ic('go','ch'):''}</${T}>`};
+const segm=(k,opts,cnt={})=>`<div class="seg" role="tablist" data-s="${k}" style="--n:${opts.length};--x:${opts.indexOf(S[k])}"><i></i>${opts.map(o=>`<button role="tab" aria-selected="${S[k]===o}" data-a="seg" data-k="${k}" data-v="${o}" id="sg-${k}-${o}">${o}${cnt[o]!=null?`<small class="num">${cnt[o]}</small>`:''}</button>`).join('')}</div>`;
+const chips=(a,opts,on,x='')=>`<div class="chips">${opts.map(o=>`<button class="chip" data-a="${a}" data-v="${o}" id="${a}-${o}" aria-pressed="${on(o)}" ${x&&!on(o)?'disabled':''}>${o}</button>`).join('')}</div>`;
+const sw=(a,on,l,v='')=>`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${l}" data-a="${a}" data-v="${v}" id="sw-${a}"><i></i></button>`;
+const lv=c=>c.lv?`<span class="lv ${c.lv}" title="重要性 ${c.lv}">${c.lv}</span>`:'';
+const av=c=>`<span class="av">${ic(c.t in I?c.t:'users')}</span>`;
+const kv=a=>`<dl class="list kv">${a.map(k=>`<div><dt>${k[0]}</dt><dd>${esc(k[1])}</dd></div>`).join('')}</dl>`;
+const nav=(t,p,r='')=>`<div class="nav"><button class="bk" data-a="back" data-v="${p[0]}" id="bk">${ic('back')}${p[1]}</button><b>${t}</b><span class="rt">${r}</span></div>`;
+const sec=(t,r='',c='')=>`<div class="sec ${c}"><h2>${t}</h2>${r}</div>`;
+const more=(v,t='全部')=>`<button class="btn sm t" data-a="go" data-v="${v}">${t}</button>`;
+const taskRow=t=>`<div class="row ${t.done?'fin':''}" style="--in:46px"><button class="chk" role="checkbox" aria-checked="${!!t.done}" aria-label="完成：${esc(t.x)}" data-a="chk" data-v="${t.id}" id="t${t.id}"><i>${ic('check')}</i></button><span class="b"><b>${esc(t.x)}</b><span class="m">${esc(cu(t.c)?.n)}</span></span><span class="v num" ${!t.done&&t.d<NOW?'style="color:var(--bad)"':''}>${md(t.d)}${!t.done&&t.d<NOW?' 逾期':''}</span></div>`;
+const evRow=(e,day)=>{const l=!e.st&&e.d<NOW,n=!e.st&&!l&&e.d===NOW&&e.k==='實體拜訪';return `<div class="row ev" style="--in:76px"><span class="tm num">${e.s}<span>${day?md(e.d):e.e}</span></span><i class="ln ${l?'bad':e.k==='實體拜訪'?'y':''}"></i><button class="b" data-a="ev" data-v="${e.id}" id="ev-${e.id}" style="min-height:44px"><b>${esc(e.t)}</b><span class="m">${esc(cu(e.c)?.n)}・${l?'逾時未處理':e.st||e.k}</span></button>${n?`<button class="btn sm p" data-a="visit" data-v="${e.c}" data-e="${e.id}" id="pv-${e.id}">打卡</button>`:''}</div>`};
+const caseRow=(c,who=1)=>{const i=cur(c);return row({a:'case',v:c.id,id:'k-'+c.id,b:esc(c.n),m:`${who?esc(cu(c.c).n)+'・':''}${c.lost?'未成交':i<0?'已結案':'下一步 '+STEP[i][0]}`,x:c.lost?'':`<span class="pg"><i style="width:${c.st.length/13*100}%"></i></span>`,r:c.lost?'':`<span class="v num">${c.st.length}/13</span>`})};
+const noteRow=n=>row({a:'memo',v:n.id,id:'m-'+n.id,b:esc(cu(n.c)?.n||n.nm),m:`<span class="num">${md(n.d)} ${n.tm}</span>・${n.h}・${n.aim}`});
+const custRow=c=>row({a:own(c)?'cust':'locked',v:c.id,id:'c-'+c.id,av:av(c),b:esc(c.n)+lv(c),m:`${c.t}・${esc(c.ar)}${own(c)?'':`・${c.o}`}`,nc:!own(c),r:own(c)?'':ic('lock','ch')});
+
+/* 畫面 */
+const V={
+login:()=>`<div class="login"><svg class="pat" aria-hidden="true"><defs><pattern id="pt" width="132" height="132" patternUnits="userSpaceOnUse"><path d="M8 8h22v50H8zM36 8h22v14a8 8 0 0 1-8 8H36zM36 36h14a8 8 0 0 1 8 8v14H36zM74 8h50v22H74zM74 36h22v22H82a8 8 0 0 1-8-8zM102 36h22v14a8 8 0 0 1-8 8h-14zM8 82a8 8 0 0 1 8-8h14v22H8zM8 102h22v22H16a8 8 0 0 1-8-8zM36 74h22v50H36zM74 74h22v14a8 8 0 0 1-8 8H74zM102 74h14a8 8 0 0 1 8 8v14h-22zM74 102h50v22H74z"/></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg>
+ <div class="lg">${LOGO_V}</div><h1>業務 CRM</h1><p>請用公司核發的帳號登入</p>
+ <button class="btn p w" data-a="login" id="lm">使用 Microsoft 365 登入</button><button class="btn o w" data-a="login" id="lg">使用 Google 登入</button>
+ <small>請用 Safari 或 Chrome 開啟，<br>LINE 內建瀏覽器無法登入</small></div>`,
+today:()=>{const es=S.evs.filter(e=>e.d===S.day&&e.st!=='已取消').sort((a,b)=>a.s<b.s?-1:1),lt=late(),ts=S.tasks.filter(t=>!t.done||t.id==S.fresh);
+ const A={ship:['alert','A 棟出貨版本不符','施工前要先確認','查看','ship'],sync:['sync','示例通路 G 的打卡','還沒同步到公司','重試','sync'],new:['userplus','大里透天 林小姐','暫記客戶，10/18 前補資料','補建','new']};
+ const todo=[...S.drafts.map(d=>['note',esc(d.c?cu(d.c).n:d.nc||'未選客戶'),'已暫存，紀錄還沒寫完','繼續','resume',d.id]),...lt.map(e=>['clock',esc(e.t),`${esc(cu(e.c).n)}・${md(e.d)} 逾時`,'處理','ev',e.id]),...S.al.map(k=>[...A[k],k])];
+ const cs=S.cases.filter(c=>!c.lost&&c.st.includes(3)===(S.sign==='已回簽'));
+ return `<div class="top"><div><p>10 月 15 日 週四</p><h1>今日</h1></div><button class="av" data-a="me" id="me" aria-label="我的帳號">前</button></div>
+ ${sec('近一週行程',`<button class="ib" data-a="trip" id="tn" aria-label="新增行程">${ic('plus')}</button>`,'first')}
+ <div class="list"><div class="week">${seq(7).map(i=>{const d=add(NOW,i);return `<button data-a="day" data-v="${d}" id="dy-${d}" aria-pressed="${S.day===d}" aria-label="${md(d)} 週${wd(d)}" class="${i?'':'now'} ${S.evs.some(e=>e.d===d&&!e.st)?'has':''}">${i?wd(d):'今天'}<b class="num">${+d.slice(8)}</b><i></i></button>`}).join('')}</div>${es.map(e=>evRow(e)).join('')||`<div class="row"><span class="b sub">這天沒有行程</span><button class="btn sm l" data-a="trip" id="tn2">排行程</button></div>`}</div>
+ ${todo.length?sec('需要處理')+`<div class="list">${todo.map(a=>`<div class="row" style="--in:52px">${ic(a[0],'gi')}<span class="b"><b>${a[1]}</b><span class="m">${a[2]}</span></span><button class="btn sm l" data-a="${a[4]}" data-v="${a[5]}" id="al-${a[5]}" aria-label="${a[3]}：${a[1]}">${a[3]}</button></div>`).join('')}</div>`:''}
+ ${sec('待跟進',more('follow'))}${list(ts.slice(0,3).map(taskRow),none('都跟進完了'))}
+ ${sec('追蹤案件',more('cases'))}${segm('sign',['未回簽','已回簽'])}${list(cs.map(c=>caseRow(c)),none('沒有'+S.sign+'的案件'))}
+ ${sec('最近拜訪',more('visits'))}${list(S.notes.slice(0,2).map(noteRow))}
+ ${sec('本月')}<div class="duo"><div><b class="num">${S.notes.length} 筆</b>拜訪與聯繫</div><div><b class="num">${S.cases.filter(c=>!c.lost).length} 件</b>進行中案件</div></div>`},
+customers:()=>`<div class="top"><h1>客戶</h1><button class="ib" data-a="new" id="cn" aria-label="新增客戶">${ic('plus')}</button></div>
+ <div class="find"><label class="srch">${ic('search')}<input id="q" type="search" value="${esc(S.q)}" placeholder="搜尋全部客戶" aria-label="搜尋全部客戶" autocomplete="off"></label><button class="ib" data-a="filter" id="fb" aria-label="篩選">${ic('filter')}${S.ft||S.fl?`<span class="bd num">${!!S.ft+!!S.fl}</span>`:''}</button></div><div id="cl">${clist()}</div>`,
+cases:()=>`<div class="top"><h1>案件</h1><button class="ib" data-a="newcase" id="kn" aria-label="新增商機">${ic('plus')}</button></div>
+ <div class="find"><label class="srch">${ic('search')}<input id="cq" type="search" value="${esc(S.cq)}" placeholder="編號、客戶、案件、地址" aria-label="搜尋案件" autocomplete="off"></label><button class="ib" data-a="cfilter" id="cfb" aria-label="依階段篩選">${ic('filter')}${S.cs==='全部'?'':'<span class="bd num">1</span>'}</button></div><div id="kl">${klist()}</div>`,
+more:()=>`<div class="top"><h1>更多</h1></div>
+ <div class="list">${row({av:'<span class="av">前</span>',b:ME,m:'業務・示範帳號',a:'me',id:'mme'})}</div>
+ <div class="list">${row({a:'go',v:'trips',i:'cal',b:'拜訪行程',r:late().length?`<span class="tag bad">${late().length} 筆逾時</span>`:''})}${row({a:'go',v:'visits',i:'pin',b:'拜訪紀錄'})}${row({a:'go',v:'follow',i:'list',b:'待跟進',r:`<span class="v num">${S.tasks.filter(t=>!t.done).length}</span>`})}${row({a:'go',v:'quotes',i:'doc',b:'報價'})}</div>
+ <div class="list">${row({a:'outlook',i:'sync',b:'Outlook 行事曆',r:'<span class="v">已同步</span>',id:'ol'})}${row({a:'soon',i:'help',b:'使用教學'})}${row({a:'soon',i:'chat',b:'意見回饋'})}</div>
+ <div class="list">${row({a:'go',v:'spec',i:'note',b:'設計規範',m:'示意稿專用，正式版不會出現'})}</div>
+ <div class="list">${row({a:'outask',i:'out',b:'登出',c:'red',nc:1,id:'out'})}</div>`,
+spec:()=>nav('',['more','更多'])+`<div class="spec">${spec()}</div>`,
+trips:()=>{const E=S.evs.filter(e=>S.tr==='預定'?!e.st:e.st).sort((a,b)=>a.d+a.s<b.d+b.s?-1:1);return nav('',['more','更多'],`<button class="ib" data-a="trip" id="tn" aria-label="新增行程">${ic('plus')}</button>`)+`<div class="top"><h1>拜訪行程</h1></div>${segm('tr',['預定','已完成'])}${[...new Set(E.map(e=>e.d))].map((d,i)=>sec(`${md(d)} 週${wd(d)}${d===NOW?'・今天':''}`,'',i?'':'first')+`<div class="list">${E.filter(e=>e.d===d).map(e=>evRow(e)).join('')}</div>`).join('')||none('沒有行程')}`},
+visits:()=>nav('',['more','更多'])+`<div class="top"><h1>拜訪紀錄</h1></div>${list(S.notes.map(noteRow))}`,
+follow:()=>{const t=S.tasks.filter(t=>!!t.done===(S.fo==='已完成')||t.id==S.fresh);return nav('',['more','更多'])+`<div class="top"><h1>待跟進</h1></div>${segm('fo',['未完成','已完成'])}${list(t.map(taskRow),none(S.fo==='未完成'?'都跟進完了':'還沒有完成的項目'))}`},
+quotes:()=>nav('',['more','更多'],`<button class="ib" data-a="soonq" id="qn" aria-label="新增報價草稿">${ic('plus')}</button>`)+`<div class="top"><h1>報價</h1></div>${list(S.quotes.map(q=>row({a:'soonq',b:esc(q.n),m:`<span class="num">${q.no}・${q.p}</span>`,r:`<span class="tag ${q.k}">${q.s}</span>`})))}`,
+customer:id=>{const c=cu(id),f=a=>a.filter(k=>k.c===id),ts=f(S.tasks).filter(t=>!t.done||t.id==S.fresh),ns=f(S.notes);
+ const P={概要:()=>`${c.note?`<div class="note">${esc(c.note)}</div>`:''}${sec('聯絡人','',c.note?'':'first')}${list(f(S.cts).map((k,i)=>`<div class="row"><span class="b"><b>${esc(k.n)}${k.k?'<span class="tag" style="margin-left:8px">決策者</span>':''}</b><span class="m">${esc(k.t)}</span></span><button class="ib" data-a="dial" data-v="${esc(k.n)}" id="d${i}" aria-label="打電話給${esc(k.n)}">${ic('phone')}</button></div>`),none('還沒有聯絡人'))}${ts.length?sec('待跟進')+list(ts.map(taskRow)):''}`,
+ 案件:()=>list(f(S.cases).map(k=>caseRow(k,0)),none('還沒有案件')),
+ 記事:()=>ns.length?`<ul class="tl">${ns.map(n=>`<li><b><span class="num">${md(n.d)} ${n.tm}</span>　${n.h}</b><p>${esc(n.x||n.aim)}</p><span class="m">${n.aim}・${n.res.join('、')}</span></li>`).join('')}</ul>`:none('還沒有記事'),
+ 資料:()=>kv(c.kv)};
+ return nav('',['customers','客戶'],`<button class="ib" data-a="menu" data-v="${id}" id="mn" aria-label="更多操作">${ic('dots')}</button>`)+`<div class="who">${av(c)}<h1>${esc(c.n)}${lv(c)}</h1><p>${c.t}・${esc(c.ar)}</p></div>
+ <div class="quick">${[['call','phone','電話'],['line','chat','LINE'],['map','nav','導航'],['trip','cal','排行程']].map(b=>`<button data-a="${b[0]}" data-v="${id}" id="qk-${b[0]}">${ic(b[1])}${b[2]}</button>`).join('')}</div>${segm('sel',Object.keys(P))}<div role="tabpanel">${P[S.sel]()}</div>`},
+casepage:id=>{const c=ca(id),i=cur(c),w=c.wait||[],q=cu(c.c);
+ const s=n=>{const y=c.st.includes(n),p=w.includes(n);return row({a:'step',v:id+','+n,id:'st-'+n,av:`<span class="st ${y?'y':p?'w':''} num">${y?ic('check'):p?ic('clock'):n+1}</span>`,b:STEP[n][0],m:p?'等主管核准':'',nc:1})};
+ const dn=seq(13).filter(n=>c.st.includes(n)),nx=seq(13).filter(n=>!c.st.includes(n)&&n!==i);
+ const fold=(k,t,a)=>a.length?`<div class="list" style="margin-top:12px"><button class="row" data-a="fold" data-v="${k}" id="fo-${k}" aria-expanded="${S.open===k}"><span class="b"><b>${t}</b></span><span class="v num">${a.length} 步</span>${ic('go','ch')}</button>${S.open===k?a.map(s).join('').replaceAll('--in:68px','--in:54px'):''}</div>`:'';
+ const act=i<0?'':{quote:['soonq','新增報價單'],sign:['sign','上傳客戶回簽'],photo:['step','加照片並完成'],tick:['step','完成這一步']}[STEP[i][2]];
+ const P={流程:()=>c.lost?`<div class="now"><p class="sub">未成交</p><h2>${esc(c.lost)}</h2><button class="btn o w" data-a="revive" data-v="${id}" id="rv">重新開啟案件</button></div>${fold('d','已完成',dn)}`:`<div class="now">${i<0?`<h2>流程都完成了</h2>${w.length?'<p class="sub">等主管核准後即可收尾</p>':''}`:`<p class="sub">現在這一步</p><h2>${STEP[i][0]}</h2><p class="sub">${STEP[i][1]}</p><button class="btn p w" data-a="${act[0]}" data-v="${id},${i}" id="act">${act[1]}</button>`}</div>${fold('n','接下來',nx)}${fold('d','已完成',dn)}<p class="foot">可以不照順序完成，點任一步驟就能處理。</p>`,
+ 資料:()=>kv([['案件編號',c.no],['產品',c.m],['坪數',c.sz],['案場',c.ad],['案件類型',c.dep?'有訂金':'一般案']])+kv([['負責業務',ME],['協同業務',c.co],['承辦人','未指定'],['轉介來源',c.src]]),
+ 歷程:()=>`<ul class="tl">${[...(c.log||[]),...S.notes.filter(n=>n.k?.includes(id)).map(n=>[md(n.d)+' '+n.tm,n.h,n.x||n.aim]),[id==='2'?'9/3 10:00':'10/2 14:20','建立案件',c.n]].map(l=>`<li><b><span class="num">${l[0]}</span>　${l[1]}</b><span class="m">${esc(l[2])}・${ME}</span></li>`).join('')}</ul>`};
+ return nav('',['cases','案件'],`<button class="ib" data-a="kmenu" data-v="${id}" id="km" aria-label="更多操作">${ic('dots')}</button>`)+`<div class="top" style="margin-bottom:10px"><div><p class="num">${c.no}</p><h1 style="font-size:26px">${esc(c.n)}</h1></div></div>
+ <div class="list" style="margin-bottom:16px">${row({a:'cust',v:c.c,id:'kc',av:av(q),b:esc(q.n),m:`${esc(c.m)}・${c.sz}`})}<div class="row" style="min-height:44px"><span class="b"><span class="pg" style="margin:0"><i style="width:${c.st.length/13*100}%"></i></span></span><span class="v num">${c.st.length}/13</span><span class="tag ${c.lost?'bad':''}">${stage(c)}</span></div></div>
+ ${segm('csel',Object.keys(P))}<div role="tabpanel">${P[S.csel]()}</div>`}};
+const clist=()=>{const q=S.q.trim().toLowerCase(),fl=c=>(!S.ft||c.t===S.ft)&&(!S.fl||c.lv===S.fl)&&(c.n+c.ar+c.o+S.cts.filter(k=>k.c===c.id).map(k=>k.n)).toLowerCase().includes(q);
+ const up=S.evs.filter(e=>!e.st&&e.d>=NOW).map(e=>e.c),jl=S.notes.map(n=>n.c),set={預計拜訪:c=>up.includes(c.id),剛拜訪完:c=>jl.includes(c.id),建議拜訪:c=>own(c)&&!up.includes(c.id),全部:()=>1};
+ const all=q||S.ft||S.fl,l=S.custs.filter(c=>fl(c)&&(all||set[S.tab](c))).sort((a,b)=>own(b)-own(a));
+ return (all?'':segm('tab',Object.keys(set)))+list(l.map(custRow),none(all?'找不到符合的客戶':'目前沒有客戶',all?'<button class="btn sm l" data-a="clear">清除條件</button>':''))+(l.some(c=>!own(c))?'<p class="foot">有鎖頭的客戶由其他業務負責，只看得到基本資料。</p>':'')};
+const klist=()=>{const q=S.cq.trim().toLowerCase(),l=S.cases.filter(c=>(S.cs==='全部'||stage(c)===S.cs)&&(c.no+c.n+c.ad+cu(c.c).n).toLowerCase().includes(q));return list(l.map(c=>caseRow(c)),none('找不到符合的案件','<button class="btn sm l" data-a="kclear">清除條件</button>'))};
+const tabs=v=>`<nav class="tabs" aria-label="主選單">${[['today','home','今日'],['customers','users','客戶'],['+','pinadd','打卡'],['cases','case','案件'],['more','more','更多']].map(t=>t[0]==='+'?`<button class="add" data-a="visit" id="tb-add" aria-label="打卡，新增拜訪紀錄">${ic(t[1])}打卡</button>`:`<button data-a="go" data-v="${t[0]}" id="tb-${t[0]}" ${v===t[0]?'class="solid" aria-current="page"':''}>${ic(t[1])}${t[2]}</button>`).join('')}</nav>`;
+const PAR={spec:'more',trips:'more',visits:'more',follow:'more',quotes:'more'},segX={};
+const slide=r=>$$('.seg',r).forEach(e=>{const k=e.dataset.s,x=+e.style.getPropertyValue('--x'),o=segX[k];if(o!=null&&o!==x&&o>=0)$('i',e).animate([{transform:`translateX(${o*100}%)`},{transform:`translateX(${x*100}%)`}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:340,easing:'cubic-bezier(.32,.72,0,1)'});segX[k]=x});
+let last='';
+const draw=()=>{const h=view(),m=h.match(/^(customer|case)-(\w+)$/),ok=m?(m[1]==='case'?ca(m[2]):cu(m[2])&&own(cu(m[2]))):V[h]&&!['customer','casepage'].includes(h),v=ok?h:'login';
+ const old=$('.scr'),y=last===v&&old?old.scrollTop:0,f=document.activeElement?.id,tb=m?m[1]+'s':PAR[v]||v;
+ $('#app').innerHTML=v==='login'?V.login():`<main class="scr ${last!==v?'in':''} ${m?'dk':''}">${m?(m[1]==='case'?V.casepage(m[2]):V.customer(m[2])):V[v]()}</main><div class="cap"></div>${m?`<button class="float" data-a="visit" data-v="${m[1]==='case'?ca(m[2]).c:m[2]}" data-k="${m[1]==='case'?m[2]:''}" id="dk">打卡拜訪<i>${ic('plus')}</i></button>`:''}${tabs(tb)}`;
+ const s=$('.scr');if(s)s.scrollTop=y;slide($('#app'));if(last===v&&f)document.getElementById(f)?.focus({preventScroll:true});last=v};
+addEventListener('hashchange',()=>{shut(1);const v=view();trail.at(-2)===v?trail.pop():trail.push(v);S.open='';S.fresh='';draw()});
+
+/* 面板、提示、處理中 */
+let from=null,tt,undo,onshut;
+const sheet=(title,html,o={})=>{clearTimeout(tt);$('#toast').innerHTML='';const was=$('.sheet');if(!was)from=document.activeElement?.id;const y=o.keep&&was?was.scrollTop:0,f=o.keep&&document.activeElement?.id;onshut=o.shut;$('#app').inert=true;
+ $('#over').innerHTML=`<div class="veil" data-a="shut" ${was?'style="animation:none"':''}></div><section class="sheet ${was?'':'up'} ${o.full?'full':''}" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="hd"><span>${o.l||''}</span><h2 id="sh" tabindex="-1">${title}</h2><span class="rt">${o.r||`<button class="ib" data-a="shut" id="shx" aria-label="關閉">${ic('close')}</button>`}</span></div>${html}</section>`;
+ $('.sheet').scrollTop=y;slide($('#over'));((f&&document.getElementById(f))||$('#sh')).focus({preventScroll:true})};
+const shut=q=>{if(!$('.sheet'))return;const f=onshut;onshut=null;$('#over').innerHTML='';$('#app').inert=false;f?.();if(!q)document.getElementById(from)?.focus({preventScroll:true})};
+const toast=(m,u)=>{clearTimeout(tt);undo=u;$('#toast').innerHTML=`<div class="toast"><span>${esc(m)}</span>${u?'<button class="btn sm t" data-a="undo">復原</button>':''}</div>`;tt=setTimeout(()=>$('#toast').innerHTML='',u?5000:2800)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const busy=async(b,label,ms=1000)=>{b.dataset.h=b.innerHTML;b.style.minWidth=b.offsetWidth+'px';b.setAttribute('aria-busy','true');b.innerHTML=`<span class="spin"></span>${label}`;await wait(ms);b.removeAttribute('aria-busy')};
+const done=async(b,label)=>{b.classList.add('done');b.innerHTML=ic('check')+label;await wait(600)};
+const item=(a,i,t,v='',c='')=>row({a,i,b:t,v,c,nc:1});
+const ask=(t,p,a,v,l,c='d')=>sheet(t,`<p>${p}</p><div class="stack"><button class="btn ${c} w" data-a="${a}" data-v="${v}" id="yes">${l}</button><button class="btn t w" data-a="shut">取消</button></div>`);
+
+/* 打卡三步驟 */
+let D=null;
+const needP=d=>d.h==='現場拜訪';
+const lack=(d,s)=>[[needP(d)&&!d.gps&&'打卡',needP(d)&&d.gps==='late'&&!d.why.trim()&&'補登原因',needP(d)&&d.gps==='no'&&!d.why.trim()&&'無法定位的原因',!d.c&&!d.nc&&'選客戶'],[!d.aim&&'選目的',!d.res.length&&'選客戶反應'],[!d.next.length&&!d.no&&'下一步']][s].filter(Boolean);
+const vlist=()=>{const q=D.q.trim(),l=S.custs.filter(c=>own(c)&&(c.n+c.ar+S.cts.filter(k=>k.c===c.id).map(k=>k.n)).toLowerCase().includes(q.toLowerCase()));return list([...l.map(c=>row({a:'vc',v:c.id,id:'vc-'+c.id,av:av(c),b:esc(c.n)+lv(c),m:`${c.t}・${esc(c.ar)}`,nc:1})),...(q?[row({a:'vnew',i:'userplus',b:`暫記新客戶「${esc(q)}」`,m:'之後再補資料',nc:1,id:'vnew'})]:[])])};
+const VS=[
+()=>{const d=D,n=needP(d),c=cu(d.c);return `<h3>怎麼聯繫</h3>${chips('vh',WAY,o=>d.h===o)}
+ ${n?`<h3>打卡</h3>${d.gps==='ok'?`<div class="punch"><span class="av ok">${ic('check')}</span><b class="num">09:41 已打卡</b><span class="sub" style="font-size:14px">台中市西屯區</span></div>`:d.gps?`<div class="note"><b>${d.gps==='late'?'補登打卡':'無法定位'}</b><p class="sub" style="font-size:14px">${d.gps==='late'?'送出後由業務主管核准，核准後才算數。':'記錄原因後仍可送出。'}</p></div><textarea id="why" style="margin-top:8px;min-height:72px" aria-label="原因" placeholder="${d.gps==='late'?'補登原因，例：離開現場才想起來':'原因，例：地下室收不到訊號'}">${esc(d.why)}</textarea><div style="text-align:center;margin-top:4px"><button class="btn t" data-a="vback" id="vback">改回現場打卡</button></div>`:`<div class="punch"><span class="av">${ic('pin')}</span><b>到場後按一下</b><span class="sub" style="font-size:14px">只取這一次定位，不會持續追蹤</span><button class="btn p w" data-a="gps" id="gps">取得定位並打卡</button><div><button class="btn t" data-a="vlate" id="vlate">忘了打卡</button><button class="btn t" data-a="vnogps" id="vnogps">無法定位</button></div></div>`}`:`<p class="foot">這類聯繫不用打卡，只留紀錄。</p>`}
+ <h3>客戶</h3>${c||d.nc?`<div class="list">${row({av:c?av(c):`<span class="av">${ic('userplus')}</span>`,b:c?esc(c.n)+lv(c):esc(d.nc),m:c?`${c.t}・${esc(c.ar)}`:'暫記客戶，之後補資料',r:'<button class="btn sm l" data-a="vre" id="vre">更換</button>'})}</div>`:`<label class="srch" style="margin-bottom:8px">${ic('search')}<input id="vq" type="search" value="${esc(d.q)}" placeholder="客戶或聯絡人" aria-label="搜尋客戶或聯絡人" autocomplete="off"></label><div id="vl">${vlist()}</div>`}`},
+()=>{const d=D,k=S.cases.filter(x=>x.c===d.c&&!x.lost);return `<h3>這次目的</h3>${chips('va',AIM,o=>d.aim===o)}<h3>客戶反應<small>最多 3 項</small></h3>${chips('vr',RES,o=>d.res.includes(o),d.res.length>2)}
+ <h3><label for="vx">補充說明</label><small>選填</small></h3><textarea id="vx" placeholder="例：屋主想看新版樣品，預計月底進場">${esc(d.x)}</textarea>
+ ${k.length?`<h3>關聯案件<small>選填</small></h3><div class="list">${k.map(x=>`<div class="row" style="--in:46px"><button class="chk" role="checkbox" aria-checked="${d.k.includes(x.id)}" aria-label="關聯 ${esc(x.n)}" data-a="vk" data-v="${x.id}" id="vk-${x.id}"><i>${ic('check')}</i></button><span class="b"><b>${esc(x.n)}</b></span><span class="v">${stage(x)}</span></div>`).join('')}</div>`:''}
+ <div class="list" style="margin-top:16px">${row({a:'vpic',i:'photo',b:'照片／檔案',r:`<span class="v num">${d.pic?d.pic+' 個':'選填'}</span>`,id:'vpic'})}</div>`},
+()=>{const d=D;return `<h3>接下來要做什麼</h3>${chips('vn',NEXT.map(n=>n[0]),o=>d.next.some(n=>n.x===o))}
+ ${d.next.length?`<div class="list" style="margin-top:16px">${d.next.map((n,i)=>`<label class="fld"><span>${n.x}</span><input type="date" value="${n.d}" min="${NOW}" data-n="${i}" id="nd-${i}" aria-label="${n.x}日期"></label>`).join('')}</div>`:''}
+ <div class="list" style="margin-top:16px"><div class="row"><span class="b"><b>暫無下一步</b></span>${sw('vno',d.no,'暫無下一步')}</div></div>
+ <h3>確認內容</h3>${kv([['客戶',d.c?cu(d.c).n:d.nc],['方式',d.h+(needP(d)?d.gps==='ok'?'，已打卡':d.gps==='late'?'，補登':'，無定位':'')],['目的',d.aim],['反應',d.res.join('、')]])}`}];
+const vdraw=keep=>{const d=D,s=d.step,L=lack(d,s);sheet(d.id?'繼續紀錄':'拜訪紀錄',`<div class="step3" role="img" aria-label="第 ${s+1} 步，共 3 步">${[0,1,2].map(i=>`<i class="${i<=s?'y':''}"></i>`).join('')}</div>${VS[s]()}<div class="stack"><button class="btn p w" data-a="${s<2?'vnext':'vsend'}" id="vgo">${s<2?'下一步':'送出拜訪紀錄'}</button></div><p class="hint" id="vh"></p>`,
+ {full:1,keep,l:s?`<button class="btn t" data-a="vprev" id="vp">上一步</button>`:`<button class="btn t" data-a="shut" id="shx">關閉</button>`,r:`<button class="btn t" data-a="vsave" id="vs">暫存</button>`,shut:vkeep});vchk()};
+const vchk=()=>{const L=lack(D,D.step);$('#vgo').disabled=!!L.length;$('#vh').textContent=L.length?'還差：'+L.join('、'):'';$('#vs').disabled=!dirty(D)};
+const dirty=d=>d.gps||d.nc||d.aim||d.res.length||d.x.trim()||d.next.length||d.no||(d.c&&!d.pre);
+const vkeep=()=>{const d=D;D=null;if(!d||d.sent)return;S.drafts=S.drafts.filter(x=>x.id!==d.id);if(dirty(d)){d.id=d.id||'v'+Date.now();S.drafts.unshift(d);toast('已暫存，可在今日繼續')}draw()};
+
+/* 行程、客戶、案件面板 */
+let T=null;
+const tdraw=keep=>sheet(T.id?'改期':'新增行程',`${T.id?'':`<h3>方式</h3>${chips('tk',['實體拜訪','電話','線上'],o=>T.k===o)}`}<h3>客戶與時間</h3><div class="list"><label class="fld"><span>客戶</span><select id="tc" ${T.id?'disabled':''}><option value="">請選擇</option>${S.custs.filter(own).map(c=>`<option value="${c.id}" ${T.c===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label><label class="fld"><span>日期</span><input type="date" id="td" value="${T.d}" min="${NOW}"></label><label class="fld"><span>開始</span><input type="time" id="ts" value="${T.s}"></label><label class="fld"><span>結束</span><input type="time" id="te" value="${T.e}"></label></div>
+ <h3>內容</h3><div class="list"><label class="fld"><span>標題</span><input id="tt" value="${esc(T.t)}" placeholder="例：丈量 3F" autocomplete="off"></label>${T.k==='實體拜訪'?`<label class="fld"><span>地址</span><input id="ta" value="${esc(T.ad)}" placeholder="實體拜訪必填" autocomplete="off"></label>`:''}</div><p class="foot">儲存後會同步到你的 Outlook 行事曆。</p><div class="stack"><button class="btn p w" data-a="tsave" id="tgo">${T.id?'更新行程':'排入行程'}</button></div><p class="hint" id="th"></p>`,{keep})||tchk();
+const tchk=()=>{const L=[!T.c&&'選客戶',!T.d&&'選日期',(!T.s||!T.e)&&'填時間',T.s&&T.e&&T.e<=T.s&&'結束要晚於開始',T.k==='實體拜訪'&&!T.ad.trim()&&'填地址'].filter(Boolean);$('#tgo').disabled=!!L.length;$('#th').textContent=L.length?'還差：'+L.join('、'):''};
+const newSheet=t=>sheet(t?'補建客戶':'新增客戶',`<div class="list"><label class="fld"><span>名稱</span><input id="nn" value="${t?'大里透天 林小姐':''}" placeholder="客戶全名" autocomplete="off"></label><label class="fld"><span>電話</span><input id="np" type="tel" value="${t?'0910-123-456':''}" placeholder="選填"></label></div>
+ <h3>客戶類型<small>選填</small></h3>${chips('one',TYPE,o=>t&&o==='業主')}<h3>重要性<small>S 最高，選填</small></h3>${chips('one',LV,()=>0)}<p class="foot">地區、來源、統編可以建立後再補。</p><div class="stack"><button class="btn p w" data-a="csave" data-v="${t||''}" id="cs" ${t?'':'disabled'}>建立客戶</button></div>`);
+const newCust=(n,t,l)=>{const c={id:'x'+Date.now(),n,t:t||'未分類',ar:'地區待補',o:ME,lv:l||'',note:'',kv:[['統一編號','未填'],['開票抬頭','未填'],['ERP 客戶碼','未對應'],['來源','未填']]};S.custs.unshift(c);return c};
+const log=(c,a,b)=>(c.log=c.log||[]).unshift(['10/15 09:41',a,b]);
+const setStep=(c,i,on)=>{c.wait=(c.wait||[]).filter(x=>x!==i);c.st=c.st.filter(x=>x!==i);if(on){if(i===8)c.wait.push(i);else c.st.push(i)}log(c,on?(i===8?'送主管核准':'完成步驟'):'取消完成',STEP[i][0])};
+const stepSheet=(id,i,pic)=>{const c=ca(id),[n,h,t]=STEP[i],y=c.st.includes(i),w=(c.wait||[]).includes(i),v=id+','+i;
+ const no=i===12&&!c.st.includes(8)?'完工核准後才能結案。':t==='quote'?'新增報價單後會自動完成。':t==='auto'?'':t==='sign'&&!c.st.includes(2)?'要先有核准的報價單。':'';
+ sheet(n,`<p>${h}</p>${y||w?`<div class="stack"><button class="btn ${t==='auto'?'l':'o'} w" ${t==='auto'?'disabled':''} data-a="stepoff" data-v="${v}" id="sof">${t==='auto'?'已完成':w?'撤回送審':'取消完成'}</button></div>`:no?`<p style="margin-top:12px">${no}</p><div class="stack">${t==='quote'?'<button class="btn p w" data-a="soonq">新增報價單</button>':'<button class="btn l w" data-a="shut">知道了</button>'}</div>`:t==='sign'?`<div class="stack"><button class="btn p w" data-a="sign" data-v="${v}" id="sgn">上傳客戶回簽</button></div>`:`${t==='photo'?`<div class="list" style="margin-top:16px">${row({a:'spic',v,i:'photo',b:pic?'已加 1 張照片':'加照片',m:pic?'':'至少一張',id:'spic',nc:1})}</div>`:''}<div class="stack"><button class="btn p w" data-a="stepon" data-v="${v}" id="son" ${t==='photo'&&!pic?'disabled':''}>${i===8?'送主管核准':'完成這一步'}</button></div>`}`,{keep:pic})};
+
+const A={
+go:(b,v)=>go(v),cust:(b,v)=>{S.sel='概要';go('customer-'+v)},case:(b,v)=>{S.csel='流程';go('case-'+v)},back:(b,v)=>trail.length>1?history.back():go(v),shut:()=>shut(),
+login:async b=>{$$('.login .btn').forEach(x=>x!==b&&(x.disabled=true));await busy(b,'登入中',1200);go('today')},
+seg:b=>{S[b.dataset.k]=b.dataset.v;if(b.dataset.k==='demo')$$('.demo').forEach(e=>{e.innerHTML=segm('demo',['一','二','三']);slide(e)});else draw()},day:(b,v)=>{S.day=v;draw()},fold:(b,v)=>{S.open=S.open===v?'':v;draw()},
+chk:(b,v)=>{const t=S.tasks.find(x=>x.id==v);t.done=!t.done;S.fresh=t.done?v:'';draw();if(t.done){toast('已完成',()=>{t.done=false;S.fresh='';draw()});setTimeout(()=>{if(S.fresh===v){S.fresh='';if(!$('.sheet'))draw()}},900)}},
+undo:()=>{undo?.();$('#toast').innerHTML=''},
+call:(b,v)=>{const l=S.cts.filter(k=>k.c===v);sheet('打給誰',l.length?`<div class="list">${l.map(k=>row({a:'dial',v:k.n,b:esc(k.n),m:`${esc(k.t)}・<span class="num">${k.p}</span>`,r:ic('phone','gi'),nc:1})).join('')}</div>`:'<p>還沒有聯絡人電話</p>')},
+dial:(b,v)=>{shut();toast(`撥給${v}（示意）`)},line:()=>toast('開啟 LINE（示意）'),map:(b,v)=>{const a=cu(v)?.ar||v;shut();toast(`導航到${a}（示意）`)},
+soon:()=>{shut();toast('這個功能在下一階段設計')},soonq:()=>{shut();toast('報價編輯在下一階段設計')},
+visit:(b,v)=>{const e=b.dataset.e||'';shut(1);D={id:'',step:0,h:'現場拜訪',gps:'',why:'',c:v||'',pre:v||'',nc:'',q:'',aim:'',res:[],x:'',k:b.dataset.k?[b.dataset.k]:[],pic:0,next:[],no:false,ev:e};const ev=S.evs.find(x=>x.id===e);if(ev&&ev.k!=='實體拜訪')D.h=ev.k==='電話'?'電話':'視訊';vdraw()},
+resume:(b,v)=>{D=S.drafts.find(d=>d.id===v);vdraw()},
+vh:(b,v)=>{D.h=v;vdraw(1)},gps:async b=>{const d=D;await busy(b,'定位中',1100);if(D!==d)return;d.gps='ok';vdraw(1)},vlate:()=>{D.gps='late';vdraw(1);$('#why').focus()},vnogps:()=>{D.gps='no';vdraw(1);$('#why').focus()},vback:()=>{D.gps='';D.why='';vdraw(1)},
+vc:(b,v)=>{D.c=v;D.nc='';D.k=[];D.pre='';vdraw(1)},vnew:()=>{D.nc=D.q.trim();D.c='';D.k=[];vdraw(1)},vre:()=>{D.c=D.nc=D.q='';D.k=[];vdraw(1);$('#vq').focus()},
+va:(b,v)=>{D.aim=v;vdraw(1)},vr:(b,v)=>{D.res=D.res.includes(v)?D.res.filter(x=>x!==v):[...D.res,v];vdraw(1)},vk:(b,v)=>{D.k=D.k.includes(v)?D.k.filter(x=>x!==v):[...D.k,v];vdraw(1)},vpic:()=>{D.pic=Math.min(10,D.pic+1);vdraw(1)},
+vn:(b,v)=>{D.next=D.next.some(n=>n.x===v)?D.next.filter(n=>n.x!==v):[...D.next,{x:v,d:add(NOW,NEXT.find(n=>n[0]===v)[1])}];D.no=false;vdraw(1)},vno:()=>{D.no=!D.no;if(D.no)D.next=[];vdraw(1)},
+vnext:()=>{D.step++;vdraw()},vprev:()=>{D.step--;vdraw()},vsave:()=>shut(),
+vsend:async b=>{const d=D;await busy(b,'送出中');await done(b,'已送出');d.sent=1;const c=d.c||newCust(d.nc).id;S.notes.unshift({id:'n'+Date.now(),c,d:NOW,tm:'09:41',h:d.h,aim:d.aim,res:d.res,x:d.x.trim(),k:d.k,late:needP(d)&&d.gps==='late',nx:d.next.map(n=>n.x+' '+md(n.d)).join('、')||'暫無下一步'});d.next.forEach((n,i)=>S.tasks.push({id:Date.now()+i,c,x:n.x,d:n.d}));S.tasks.sort((a,b)=>a.d<b.d?-1:1);const e=S.evs.find(x=>x.id===d.ev);if(e)e.st='已完成';S.drafts=S.drafts.filter(x=>x.id!==d.id);shut(1);draw();toast(needP(d)&&d.gps==='late'?'已送出，補登等主管核准':'拜訪紀錄已送出')},
+memo:(b,v)=>{const n=S.notes.find(x=>x.id===v);sheet(esc(cu(n.c).n),`${kv([['時間',md(n.d)+' '+n.tm],['方式',n.h+(n.late?'（補登待核准）':'')],['目的',n.aim],['客戶反應',n.res.join('、')],['下一步',n.nx]])}${n.x?`<div class="note" style="margin-top:12px">${esc(n.x)}</div>`:''}<div class="stack"><button class="btn l w" data-a="cust" data-v="${n.c}">查看客戶</button></div>`)},
+ev:(b,v)=>{const e=S.evs.find(x=>x.id===v),l=e.d<NOW;sheet(esc(e.t),`${kv([['客戶',cu(e.c).n],['時間',`${md(e.d)} ${e.s}–${e.e}`],['方式',e.k],...(e.ad?[['地址',e.ad]]:[]),...(e.st?[['狀態',e.st]]:[])])}${e.st?'':`<div class="stack"><button class="btn p w" data-a="visit" data-v="${e.c}" data-e="${v}" id="ego">${l?'補寫紀錄':e.k==='實體拜訪'?'到場打卡':'寫紀錄'}</button><button class="btn o w" data-a="resch" data-v="${v}" id="ers">改期</button><button class="btn t w" style="color:var(--bad)" data-a="evoff" data-v="${v}">取消行程</button></div>`}`)},
+evoff:(b,v)=>{const e=S.evs.find(x=>x.id===v);e.st='已取消';shut(1);draw();toast('行程已取消',()=>{e.st='';draw()})},
+trip:(b,v)=>{T={id:'',k:'實體拜訪',c:v||'',d:S.day,s:'14:00',e:'15:00',t:'',ad:v?cu(v).ar:''};tdraw()},resch:(b,v)=>{T={...S.evs.find(x=>x.id===v)};if(T.d<NOW)T.d=NOW;tdraw()},tk:(b,v)=>{T.k=v;tdraw(1)},
+tsave:async b=>{const t=T;await busy(b,'儲存中');await done(b,'已儲存');t.t=t.t.trim()||`${t.k}：${cu(t.c).n}`;if(t.id)Object.assign(S.evs.find(x=>x.id===t.id),t);else S.evs.push({...t,id:'e'+Date.now(),st:''});if(t.d>=NOW&&t.d<=add(NOW,6))S.day=t.d;shut(1);draw();toast('行程已儲存並同步')},
+new:b=>newSheet(b.id==='al-new'?'t':''),one:b=>{const y=b.getAttribute('aria-pressed')!=='true';$$('.chip',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b&&y))},
+csave:async(b,v)=>{const n=$('#nn').value.trim(),[t,l]=$$('.sheet .chips').map(x=>$('[aria-pressed=true]',x)?.dataset.v);await busy(b,'建立中');await done(b,'已建立');newCust(n,t,l);if(v)S.al=S.al.filter(x=>x!=='new');S.tab='全部';shut();draw();toast(`已建立「${n}」`)},
+filter:()=>sheet('篩選客戶',`<h3>類型</h3>${chips('ft',TYPE,o=>S.ft===o)}<h3>重要性</h3>${chips('fl',LV,o=>S.fl===o)}<div class="stack"><button class="btn p w" data-a="shut">完成</button><button class="btn t w" data-a="clear">清除條件</button></div>`),
+ft:(b,v)=>{S.ft=S.ft===v?'':v;draw();A.refilter(b)},fl:(b,v)=>{S.fl=S.fl===v?'':v;draw();A.refilter(b)},refilter:b=>A.one(b),
+clear:()=>{S.q=S.ft=S.fl='';shut(1);draw()},kclear:()=>{S.cq='';S.cs='全部';draw()},
+cfilter:()=>sheet('案件階段',`<div class="list">${['全部','商機','報價','回簽','完工','未成交'].map(o=>row({a:'cs',v:o,b:o,r:`<span class="v num">${o==='全部'?S.cases.length:S.cases.filter(c=>stage(c)===o).length}</span>${S.cs===o?ic('check','gi'):''}`,nc:1,id:'cs-'+o})).join('')}</div>`),cs:(b,v)=>{S.cs=v;shut(1);draw()},
+newcase:()=>sheet('新增商機',`<p>從哪一次聯繫開始？</p><div class="list" style="margin-top:16px">${S.notes.map(n=>row({a:'mk',v:n.id,b:esc(cu(n.c).n),m:`<span class="num">${md(n.d)}</span>・${n.h}・${n.aim}`})).join('')}</div><div class="stack"><button class="btn o w" data-a="visit">先新增一筆拜訪紀錄</button></div>`),
+mk:(b,v)=>{const n=S.notes.find(x=>x.id===v),c={id:String(S.cases.length+1),no:`0050-2610-00${S.cases.length+1}`,c:n.c,n:cu(n.c).n+' 新商機',m:'產品未填',sz:'坪數未填',ad:cu(n.c).ar,st:[0],co:'無',src:'未填'};S.cases.unshift(c);n.k=[...(n.k||[]),c.id];S.csel='流程';go('case-'+c.id);toast('商機已建立')},
+step:(b,v)=>{const[a,i]=v.split(',');stepSheet(a,+i)},spic:async(b,v)=>{const[a,i]=v.split(',');stepSheet(a,+i,1);$('#son').focus()},
+stepon:async(b,v)=>{const[a,i]=v.split(','),c=ca(a);await busy(b,'儲存中',800);await done(b,'已完成');setStep(c,+i,1);shut();draw();toast(+i===8?'已送主管核准':`「${STEP[i][0]}」已完成`,()=>{setStep(c,+i,0);draw()})},
+stepoff:(b,v)=>{const[a,i]=v.split(',');setStep(ca(a),+i,0);shut();draw();toast('已取消完成')},
+sign:async(b,v)=>{const[a,i]=v.split(','),c=ca(a);await busy(b,'上傳中',1200);await done(b,'已上傳');setStep(c,+i,1);shut();draw();toast('回簽已上傳，進入訂貨')},
+kmenu:(b,v)=>{const c=ca(v);sheet(esc(c.n),`<div class="list">${item('soon','note','編輯案件資料')}${item('soonq','doc','新增報價單')}${item('soon','users','調整協同業務')}<div class="row"><span class="b"><b>這個案件有訂金</b></span>${sw('dep',c.dep,'這個案件有訂金',v)}</div></div>${c.lost?'':`<div class="list">${item('lostask','close','標記未成交',v,'red')}</div>`}`)},
+dep:(b,v)=>{const c=ca(v);c.dep=!c.dep;b.setAttribute('aria-checked',c.dep);draw()},
+lostask:(b,v)=>sheet('為什麼沒有成交',`<div class="list">${['價格考量','改選其他品牌','工程取消','其他原因'].map(o=>row({a:'lost',v:v+','+o,b:o,nc:1})).join('')}</div>`),
+lost:(b,v)=>{const[a,o]=v.split(','),c=ca(a);c.lost=o;log(c,'標記未成交',o);shut(1);draw();toast('已標記未成交',()=>{c.lost='';draw()})},revive:(b,v)=>{const c=ca(v);c.lost='';log(c,'重新開啟','案件');draw();toast('案件已重新開啟')},
+sync:async b=>{await busy(b,'',1000);if(S.fail){S.fail=false;b.classList.add('fail');b.textContent='再試';toast('同步失敗，請確認網路後再試');return}b.classList.remove('fail');await done(b,'');S.al=S.al.filter(x=>x!=='sync');draw();toast('打卡已同步')},
+ship:()=>sheet('出貨版本不符',`<p>西屯社區 A 棟，10/7 出貨 28 箱。兩種版本施工時不可混用。</p><div class="cmp"><div><span>報價版本</span><b class="num">SPC-B</b></div><div class="x"><span>實際出貨</span><b class="num">SPC-A</b></div></div><div class="stack"><button class="btn p w" data-a="case" data-v="2">查看案件</button><button class="btn t w" data-a="shut">稍後處理</button></div>`),
+menu:(b,v)=>sheet(esc(cu(v).n),`<div class="list">${item('soon','note','編輯客戶資料')}${item('newcase','case','新增案件')}${item('soonq','doc','新增報價單')}</div><div class="list">${item('xfer','swap','申請轉交給其他業務',v)}</div>`),
+xfer:(b,v)=>ask('申請轉交',`送出後由主管決定是否把「${esc(cu(v).n)}」轉給其他業務。`,'xferok',v,'送出申請','p'),xferok:async b=>{await busy(b,'送出中');shut();toast('已送出申請，等主管核准')},
+locked:(b,v)=>{const c=cu(v);sheet(esc(c.n),`<p>這位客戶由${c.o}負責。聯絡方式、記事和報價只有負責或協同的業務看得到。</p><div class="stack"><button class="btn l w" data-a="shut">知道了</button></div>`)},
+outlook:()=>sheet('Outlook 行事曆',`${kv([['狀態','已同步'],['上次同步','10/15 09:30']])}<div class="stack"><button class="btn p w" data-a="osync" id="os">立即同步</button><button class="btn t w" style="color:var(--bad)" data-a="soon">中斷同步</button></div>`),osync:async b=>{await busy(b,'同步中');await done(b,'已同步');shut();toast('行事曆已同步')},
+me:()=>sheet(ME,`<p>業務・示範帳號</p><div class="stack"><button class="btn d w" data-a="outask">登出</button></div>`),
+outask:()=>ask('要登出嗎',S.drafts.length?'暫存的拜訪紀錄會保留在這支手機。':'下次使用要重新登入。','out','','登出'),
+out:()=>{shut(1);go('login')},demo:async b=>{await busy(b,'儲存中');await done(b,'已儲存');b.classList.remove('done');b.innerHTML=b.dataset.h}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.getAttribute('aria-busy'))return;if($('#over [aria-busy],#over .done')||$('.login [aria-busy]'))return;A[b.dataset.a](b,b.dataset.v)});
+document.addEventListener('input',e=>{const t=e.target,v=t.value,i=t.id;if(i==='q'){S.q=v;$('#cl').innerHTML=clist()}if(i==='cq'){S.cq=v;$('#kl').innerHTML=klist()}
+ if(D){if(i==='vq'){D.q=v;$('#vl').innerHTML=vlist()}if(i==='vx')D.x=v;if(i==='why')D.why=v;if(t.dataset.n)D.next[t.dataset.n].d=v||NOW;if($('#vgo'))vchk()}
+ if(T&&$('#tgo')){const k={tc:'c',td:'d',ts:'s',te:'e',tt:'t',ta:'ad'}[i];if(k){T[k]=v;if(k==='c'&&v&&!T.ad&&$('#ta'))$('#ta').value=T.ad=cu(v).ar;tchk()}}if(i==='nn')$('#cs').disabled=!v.trim()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#over [aria-busy],#over .done'))shut();if(e.key==='Tab'&&$('.sheet')){const f=$$('.sheet button:not(:disabled),.sheet input,.sheet textarea,.sheet select:not(:disabled)'),a=document.activeElement;if(e.shiftKey&&(a===f[0]||a.id==='sh')){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
+
+/* 規範 */
+const NM={home:'今日',users:'客戶',pinadd:'打卡',case:'案件',more:'更多',phone:'電話',chat:'LINE',nav:'導航',cal:'行程',doc:'報價',pin:'定位',note:'記事',photo:'照片',list:'待跟進',userplus:'新客戶',search:'搜尋',filter:'篩選',sync:'同步',swap:'轉交',lock:'無權限',clock:'逾時',alert:'警示',help:'教學',out:'登出',plus:'新增'};
+const spec=()=>`<h1>設計規範</h1><p>手機畫面可以直接點。資料都是虛構的，不會真的登入、撥號或儲存。</p>
+<h2>按鈕</h2><p>膠囊外形，可觸控範圍至少 44 px。</p>
+<div class="g"><div class="bt"><span></span>${['一般','按下','焦點','停用'].map(x=>`<span class="hh">${x}</span>`).join('')}${[['p','主要','儲存'],['o','次要','改期'],['l','淺色','處理'],['t','文字','取消'],['d','警示','登出']].map(k=>`<span>${k[1]}</span>`+['','is-press','is-focus','is-off'].map(s=>`<span class="btn ${k[0]} ${s}">${k[2]}</span>`).join('')).join('')}</div></div>
+<div class="g"><div class="fb"><span class="btn p"><span class="spin"></span>儲存中</span><span class="btn done">${ic('check')}已儲存</span><span class="btn fail">再試一次</span><button class="btn o" data-a="demo">按我看過程</button></div></div>
+<h2>分段選單</h2><p>選取色塊會滑到新的位置。</p><div class="g demo">${segm('demo',['一','二','三'])}</div>
+<h2>圖示</h2><p>線寬 1.6、圓端點。未選取用線條，選取時填色。</p>
+<div class="g"><div class="icons">${Object.keys(NM).map(k=>`<div>${ic(k)}${NM[k]}</div>`).join('')}</div></div>
+<div class="g"><div class="icons">${['home','users','case','more','cal'].map(k=>`<div><span class="solid">${ic(k)}</span>${NM[k]}</div>`).join('')}${TYPE.map(k=>`<div><span class="av">${ic(k)}</span>${k}</div>`).join('')}</div></div>
+<h2>顏色</h2><p>品牌灰棕只用在重點，其餘用它的淺色階。</p>
+<div class="g"><div class="pal">${[['#605545','重點色'],['#8F8778','細框、焦點'],['#DFDCD8','按下'],['#ECEAE7','淺色按鈕'],['#C2B499','沙色點綴'],['#F7F5F3','背景'],['#FFFFFF','卡片'],['#1D1B19','文字']].map(c=>`<div><i style="background:${c[0]}"></i>${c[1]}<br><span class="num">${c[0]}</span></div>`).join('')}</div></div>
+<h2>圓角與間距</h2><p>全站只用這幾個數字。</p>${kv([['卡片、清單','圓角 16'],['面板','圓角 28'],['按鈕、選單、標籤','膠囊'],['頁面左右','留白 16'],['區塊之間','留白 26']])}
+<div class="g" style="margin-top:32px;padding:28px 24px"><div style="max-width:200px">${LOGO_H}</div></div>`;
+$('#spec').innerHTML=spec();
+const fit=()=>{$('.phone').style.zoom=Math.min(1,(innerHeight-64)/852)};addEventListener('resize',fit);fit();
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d?.v===2)Object.assign(S,d);trail.push(view());draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
