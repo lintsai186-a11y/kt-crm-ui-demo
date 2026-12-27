@@ -170,6 +170,8 @@ details.card{padding:0 16px}details.card summary{display:flex;align-items:center
 .ib{border-radius:8px 8px 17px 8px}.quick button{border-radius:11px 11px 26px 11px}
 .trow button{border-radius:10px 10px 22px 10px}
 .av{border-radius:8px 8px 20px 8px;background:var(--sand);color:var(--text)}
+.gd{height:22px;margin:0 2px 0 6px;vertical-align:-5px;flex:none}.gd text{font:700 13px/1 var(--head);text-anchor:middle}.gd .h{fill:#fff;opacity:.85}
+.gd-SSR .b{fill:#F6B70F}.gd-SSR text{fill:#A33F00}.gd-SR .b{fill:var(--sand)}.gd-SR text{fill:#40372A}.gd-R .b{fill:var(--t20)}.gd-R text{fill:var(--brand)}
 .tl .it::before{width:10px;height:10px;left:-1px;top:7px;border-radius:2px 2px 6px 2px}
 .tabs .punch svg.i{width:54px;height:34px;padding:5px;margin-top:-4px;background:var(--brand);color:#fff;border-radius:9px 9px 19px 9px;stroke-width:2;transition:background-color .2s}
 .tabs .punch.on svg.i,.tabs .punch:active svg.i{background:var(--brand-ink)}.tabs .punch.on .f{fill:none}.tabs .punch.on .k{stroke:#fff}
@@ -261,13 +263,13 @@ const TIER_NOTE = {直客:"含工", 設計師:"含工", 販售商:"純料", 專�
 const PRICE_TERMS = "示範報價，價格與條款皆為虛構・價格含 5% 營業稅";
 const STOCK = {"KT-SPC-B":{中區倉:420, 北區倉:35}, "KT-SPC-A":{中區倉:12, 北區倉:2}, "KT-SPCP":{中區倉:88, 北區倉:0}, "KT-LVT":{中區倉:26, 北區倉:310}, "KT-AC-TR":{中區倉:640, 北區倉:120}};
 const CUSTOMERS = [
-  {id:"A", lat:24.1630, lng:120.6406, name:"示例建設 A", type:"建商", nature:"建商案", area:"台中市西屯區", source:"展覽", owner:"小安", note:"決策在張總，陳經理負責比價；偏好月結"},
-  {id:"C", lat:24.1570, lng:120.6830, name:"示例設計師 C", type:"設計師", nature:"設計師轉介", area:"台中市北區", source:"介紹", owner:"小樂", note:"重視色號樣品，回覆要快；常轉介住宅案"},
+  {id:"A", past:1080, lat:24.1630, lng:120.6406, name:"示例建設 A", type:"建商", nature:"建商案", area:"台中市西屯區", source:"展覽", owner:"小安", note:"決策在張總，陳經理負責比價；偏好月結"},
+  {id:"C", past:90, lat:24.1570, lng:120.6830, name:"示例設計師 C", type:"設計師", nature:"設計師轉介", area:"台中市北區", source:"介紹", owner:"小樂", note:"重視色號樣品，回覆要快；常轉介住宅案"},
   {id:"D", lat:24.0810, lng:120.5380, name:"示例工程行 D", type:"工程行", nature:"業主直客", area:"彰化縣", source:"網路", owner:"小安", note:""},
   {id:"E", lat:24.1380, lng:120.6150, name:"示例客戶 E", type:"業主", nature:"設計師轉介", area:"台中市南屯區", source:"設計師轉介", owner:"小樂", note:""},
-  {id:"F", lat:23.9100, lng:120.6830, name:"示例建設 F", type:"建商", nature:"建商案", area:"南投縣", source:"老客戶", owner:"小樂", note:"工務黃主任很在意交期"},
+  {id:"F", past:260, lat:23.9100, lng:120.6830, name:"示例建設 F", type:"建商", nature:"建商案", area:"南投縣", source:"老客戶", owner:"小樂", note:"工務黃主任很在意交期"},
   {id:"G", lat:25.0790, lng:121.5750, name:"示例通路 G", type:"通路", nature:"通路(大賣場等)", area:"台北市內湖區", source:"其他", owner:"小安", note:"上架需走通路採購流程"},
-  {id:"H", lat:22.6270, lng:120.3010, name:"示例經銷 H", type:"經銷商", nature:"經銷商", area:"高雄市", source:"老客戶", owner:"小樂", note:"每月固定叫貨，自己有工班"}
+  {id:"H", past:640, lat:22.6270, lng:120.3010, name:"示例經銷 H", type:"經銷商", nature:"經銷商", area:"高雄市", source:"老客戶", owner:"小樂", note:"每月固定叫貨，自己有工班"}
 ];
 const CONTACTS = [
   {cust:"A", name:"陳經理", title:"採購經理", role:"採購", phone:"04-1234-5678", email:"chen@example.com"},
@@ -526,10 +528,17 @@ function taskRow(t){
   const c = t.case ? kase(t.case) : null;
   return `<div class="task ${t.done ? "done" : ""}"><input type="checkbox" ${t.done ? "checked" : ""} data-act="task-done" data-id="${t.id}" aria-label="完成"><div class="t">${esc(t.text)}<div class="note">${c ? `<a href="#/case/${c.id}">${esc(c.name)}</a>` : cust(t.cust)?.name || ""}・${t.who}</div></div>${t.done ? `<span class="tag ok">完成</span>` : nextTag(t.due)}</div>`;
 }
+// 客戶分級：依累計成交坪數自動判定（past＝導入 CRM 前的累計；成交、完工案件自動加總）。SSR 為超過 1,000 坪；SR 的 300 坪是暫定，改這裡就好
+const GRADES = [["SSR", 1000, "超過 1,000 坪"], ["SR", 300, "超過 300 坪，1,000 坪以內"], ["R", 0, "有成交，300 坪以內"]];
+const donePing = c => (c.past || 0) + CASES.filter(x => x.cust === c.id && ["成交","完工"].includes(x.stage)).reduce((a, x) => a + (x.ping || 0), 0);
+const gradeOf = c => c && GRADES.find(g => donePing(c) > g[1])?.[0];
+const gradeSvg = g => { const n = g.length, w = 12 * n + 10; return `<svg class="gd gd-${g}" style="width:${w}px" viewBox="0 0 ${w} 22" role="img" aria-label="客戶分級 ${g}"><title>客戶分級 ${g}</title><g class="b">${[...g].map((_, i) => `<circle cx="${11 + 12 * i}" cy="11" r="10.500"/>`).join("")}</g><g class="h">${[...g].map((_, i) => `<ellipse cx="${7 + 12 * i}" cy="4.800" rx="2.600" ry="1.400" transform="rotate(-28 ${7 + 12 * i} 4.800)"/>`).join("")}</g>${[...g].map((x, i) => `<text x="${11 + 12 * i}" y="15.600">${x}</text>`).join("")}</svg>`; };
+const typeIcon = c => { const t = c?.type || "待分類"; return `<div class="av" style="font-size:20px" title="${t}">${TYPE_ICON[t] || "📌"}</div>`; };
+const lvTag = c => { const g = gradeOf(c); return g ? gradeSvg(g) : ""; };
 function noteRow(n){
   const c = n.case ? kase(n.case) : null;
-  return `<div class="row" style="align-items:flex-start"><div class="av">${n.how === "現場拜訪" ? "📍" : n.how === "電話" ? "📞" : "💬"}</div><div class="body">
-    <div class="t">${esc(custName(n))}${n.contacts.length ? `・${n.contacts.map(esc).join("、")}` : ""} ${n.cust ? "" : `<a class="tag warn" href="#/pending">待補客戶資料</a>`}</div>
+  return `<div class="row" style="align-items:flex-start">${typeIcon(cust(n.cust))}<div class="body">
+    <div class="t">${esc(custName(n))}${lvTag(cust(n.cust))}${n.contacts.length ? `・${n.contacts.map(esc).join("、")}` : ""} ${n.cust ? "" : `<a class="tag warn" href="#/pending">待補客戶資料</a>`}</div>
     <div>${n.cats.map(t => `<span class="tag gray">${t}</span>`).join(" ")}</div>
     <div class="d">${esc(n.text)}</div>${c ? `<div class="d">💼 <a href="#/case/${c.id}">${esc(c.name)}</a></div>` : ""}</div>
     ${n.hist?.length ? `<div class="d"><span class="tag gray">已修改 ${n.hist.length} 次・原文保留</span></div>` : ""}
@@ -650,7 +659,7 @@ V.customers = () => {
   return `<div style="display:flex;gap:8px;align-items:flex-start"><input class="search" data-act="q" placeholder="🔍 搜尋客戶、地區、業務" value="${esc(S.q)}" aria-label="搜尋客戶"><a class="btn" style="flex:none" href="#/newcust">＋ 新增客戶</a></div>
     <div class="chips">${types.map(t => `<button class="chip ${S.custFilter === t ? "on" : ""}" data-act="custFilter" data-v="${t}">${TYPE_ICON[t] ? TYPE_ICON[t] + " " : ""}${t}</button>`).join("")}</div>
     <div class="card">${list.map(c => { const cs = CASES.filter(x => x.cust === c.id); const last = NOTES.filter(n => n.cust === c.id).map(n => n.at).sort().pop();
-      return `<a class="row" href="#/customer/${c.id}"><div class="av" style="font-size:20px" title="${c.type}">${TYPE_ICON[c.type] || "📌"}</div><div class="body"><div class="t">${c.name}</div><div class="d">${c.type}・${c.nature}${c.area ? "・" + c.area : ""}・${c.owner}</div>
+      return `<a class="row" href="#/customer/${c.id}"><div class="av" style="font-size:20px" title="${c.type}">${TYPE_ICON[c.type] || "📌"}</div><div class="body"><div class="t">${c.name}${canSeeContact(c) ? lvTag(c) : ""}</div><div class="d">${c.type}・${c.nature}${c.area ? "・" + c.area : ""}・${c.owner}</div>
       ${canSeeContact(c) ? `<div class="d">案件 ${cs.length}・進行中 ${cs.filter(x => ["商機","報價"].includes(x.stage)).length}</div></div><div class="r">最近記事<br>${md(last)}</div>` : `</div><div class="r">${lock("非你負責")}</div>`}</a>`; }).join("") || `<p class="note">沒有符合的客戶</p>`}</div>
     ${isSales() ? `<p class="note">全公司客戶名單都看得到（只露名稱、分類、地區、主責），拜訪前可先查重避免撞客；聯絡方式、業務 Note、記事限本人負責與協同案件。</p>` : ""}`;
 };
@@ -663,7 +672,7 @@ V.customer = id => {
   const cs = CASES.filter(x => x.cust === id);
   const ts = TASKS.filter(t => t.cust === id && !t.done && canSeeTask(t));
   return `<div class="card"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="av" style="width:48px;height:48px;font-size:20px">${c.name.slice(-1)}</div>
-      <div style="flex:1;min-width:0"><div style="font-size:19px;font-weight:500">${c.name}</div><div class="note">分類：${c.type}・業務性質：${c.nature}${c.area ? "・" + c.area : ""}・來源 ${c.source}${c.referrer ? `（轉介人：${cust(c.referrer).name}）` : ""}・<span class="tag info">${life(c)}</span></div></div>
+      <div style="flex:1;min-width:0"><div style="font-size:19px;font-weight:500">${c.name}${lvTag(c)}</div><div class="note">分類：${c.type}・業務性質：${c.nature}${c.area ? "・" + c.area : ""}・來源 ${c.source}${donePing(c) ? `・累計成交 ${num(donePing(c))} 坪` : ""}${c.referrer ? `（轉介人：${cust(c.referrer).name}）` : ""}・<span class="tag info">${life(c)}</span></div></div>
       <div style="text-align:right"><div class="note">客戶擁有業務</div><b>${c.owner}</b></div></div><div class="quick">${[["phone","電話"],["chat","LINE"],["nav","導航"],["pin","打卡"]].map(([k,t]) => `<button data-quick="${t}" data-id="${c.id}">${svgOf(k)}${t}</button>`).join("")}</div></div>
     <div class="grid g2">
       <div class="card"><h2>👤 聯絡人 <span class="tag">${cts.length}</span></h2>
@@ -892,6 +901,7 @@ function priceCard(){
 V.settings = () => {
   const mx = [["客戶名單","全部","全部","全部（只露名稱、分類、地區、主責）","—"],["聯絡方式、Keyman、業務 Note","全部","團隊全部","本人負責＋協同案件","—"],["記事（拜訪 memo）","全部","團隊全部","本人負責＋協同案件","—"],["修改記事","自己寫的，不限期限，留歷程","自己寫的，不限期限，留歷程","自己寫的，不限期限，留歷程","—"],["案件、報價金額","全部","團隊全部","本人負責＋協同案件","—"],["成本／毛利／獎金","全部","團隊全部","不可查看","—"],["報價核價","可核准（代理核准人）","可核准（不得自製自核）","不可（只能送審）","—"],["ERP 訂單人工確認","可確認","可確認","不可","—"],["刪除客戶、記事","不可（停用／合併由高老闆核准）","不可","不可","—"],["帳號開通／停用、角色異動、批次匯出","核准","提名申請","不可","依高老闆核准執行"],["設定（分類、料號）","可修改","可看","可看","—"]];
   return `<div class="card"><h2>🛡 角色權限 ${ph("now")}</h2><p class="note">依登入帳號決定身分，不開放自行切換角色。</p><div class="tbl"><table><tr><th>項目</th><th>高老闆</th><th>李主管</th><th>業務</th><th>助理（帳號管理者）</th></tr>${mx.map(r => `<tr>${r.map((x, i) => `<td>${i ? x : `<b>${x}</b>`}</td>`).join("")}</tr>`).join("")}</table></div></div>
+    <div class="card"><h2>客戶分級（依累計成交坪數自動判定）</h2><div class="tbl"><table><tr><th>分級</th><th>條件</th></tr>${GRADES.map(g => `<tr><td>${gradeSvg(g[0])}</td><td>${g[2]}</td></tr>`).join("")}</table></div><p class="note">還沒成交的客戶不顯示標章。SR 與 R 的分界 300 坪為暫定。</p></div>
     <div class="card"><h2>🏷 客戶分類（價格、獎金、分潤用）</h2><div class="tbl"><table><tr><th>客戶分類</th><th>預設業務性質</th><th>價格等級</th></tr>${Object.entries(NATURES).map(([t, n]) => `<tr><td>${TYPE_ICON[t]} ${t}</td><td>${n}</td><td>${TIER_OF[t]}價（${TIER_NOTE[TIER_OF[t]]}）</td></tr>`).join("")}</table></div><p class="note">分潤比例本期不設定，待規則確認。</p></div>
     ${priceCard()}
     <div class="card"><h2>🔗 料號對照（CRM ↔ ERP）</h2><div class="tbl"><table><tr><th>CRM 料號</th><th>品名</th><th>單位</th><th class="n">每箱坪數</th><th>ERP 料號</th><th>狀態</th></tr>
